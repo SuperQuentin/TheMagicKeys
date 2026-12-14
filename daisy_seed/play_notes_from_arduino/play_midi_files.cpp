@@ -404,9 +404,9 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
 
                     velocity = data_byte_2;
                     
+                    note_counter++;
                     if (velocity != 0)
                     {
-                        note_counter++;
                         // We consider that velocity = 80 corresponds to max amplification (= 1.0).
                         start_playing_a_note(key_idx, velocity / 80.0);
                     }

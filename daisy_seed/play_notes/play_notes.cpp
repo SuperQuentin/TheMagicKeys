@@ -29,9 +29,9 @@ using namespace daisy;
 #define ATTACK_NB_SAMPLES           ((SAMPLE_RATE_HZ * ATTACK_TIME_MS) / 1000)
 
 // Wav files on the SD card
-#define MAX_FILE_NAME_LEN 40
+#define MAX_FILE_NAME_LEN 100
 #define MAX_FILE_PATH_LEN 200
-#define WAV_FILE_PATH "/piano_wav/bank_3"
+#define WAV_FILE_PATH "/piano_wav/bank_1"
 #define MAX_WAV_DATA_SIZE_BYTES (60*1000*1000)
 #define MAX_WAV_DATA_SIZE_WORD (MAX_WAV_DATA_SIZE_BYTES / 2)
 
@@ -360,7 +360,7 @@ int main(void)
 
     // Initialise serial log.
     // With parameter true, wait for the serial line connection.
-    hw.StartLog(false);
+    hw.StartLog(true);
 
     // Initialise and mount the SD card
     hw.PrintLine("Mounting SD card...");

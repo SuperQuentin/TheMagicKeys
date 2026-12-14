@@ -4,7 +4,7 @@
 * - loads the wav data samples in external RAM memory (65 Mbytes).
 * - manages a simple communication protocol with the Arduino (note_on, note_off).
 * - plays the notes.
-* - takey into account the pedal.
+* - take into account the pedal.
 *
 * The release of the key is managed by a linear decrease of the signal amplitude (~250 milliseconds).
 * To avoid a click sound at the note start (a.k.a. attack) a linear increase of the signal 
@@ -47,8 +47,11 @@ using namespace daisy::seed;
 // File defining the current program
 #define CURRENT_PROG_FILE_PATH "/piano_wav/current_prog"
 
-// Number of programs
-#define NB_PROGRAMS 4
+// Number of programs.
+// e.g. For 8 programs. 
+// Keys 0..3 allow to play 4 different sounds without demo. 
+// Keys 4..7 allow to play 4 different sounds with a demo.
+#define NB_PROGRAMS 12
 
 // Message received from arduino
 #define MAX_MESSAGE_SIZE 20
@@ -659,7 +662,7 @@ void manage_msg_received_in_normal_mode(uint16_t key_index, e_msg_type msg_type,
             g_hw.PrintLine("PEDAL_DOWN");
             g_pedal_up = false;
             
-            // The position is reinitialised for all notes (different position for ech note).
+            // The position is reinitialised for all notes (different position for each note).
             for (idx = 0; idx < NB_KEYS; idx++)
             {
                 g_sounds[NB_SPECIAL_SOUNDS + idx].pedal_up_pos = g_sounds[NB_SPECIAL_SOUNDS + idx].first_sample_pos;
@@ -724,7 +727,7 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
         if (demo_mode == true)
         {
             g_hw.PrintLine("Play midi file...");
-            play_one_midi_file(0, 1, 26);
+            play_one_midi_file(0, 1, 57);
         }
 
         // Play sound "Piano ready"
@@ -1085,7 +1088,7 @@ int main(void)
     if (demo_mode == true)
     {
         g_hw.PrintLine("Play midi file...");
-        play_one_midi_file(0, 1, 26);
+        play_one_midi_file(0, 1, 57);
     }
 
     // Play the sound "Piano ready".

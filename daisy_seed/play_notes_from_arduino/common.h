@@ -17,7 +17,7 @@ using namespace daisy::seed;
 *************************************************************************************************/
 
 // Files on SD card
-#define MAX_FILE_NAME_LEN 40
+#define MAX_FILE_NAME_LEN 60
 #define MAX_FILE_PATH_LEN 200
 
 #define NB_KEYS           85      // Number of keys and notes.
