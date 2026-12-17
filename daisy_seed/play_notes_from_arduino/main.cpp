@@ -954,7 +954,9 @@ void write_current_program(uint8_t prog_idx)
     static FIL SDFile;
     FRESULT result;
     static UINT nb_bytes_written;
-    static uint8_t byte_to_write = prog_idx;
+    static uint8_t byte_to_write;
+
+    byte_to_write = prog_idx;
     
     result = f_open(&SDFile, CURRENT_PROG_FILE_PATH, (FA_WRITE) | (FA_CREATE_ALWAYS));
 
