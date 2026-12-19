@@ -1,0 +1,136 @@
+**** Explanation ****
+These tests are played on the Arduino. 
+They simulate the use of the real piano.
+The checks are done by listening the sounds produced.
+
+* UC1 *
+Sequence:
+1- Key index N down / Velocity V
+2- wait_time < start_envelop_duration
+3- Key index N up
+
+* UC2 *
+Sequence:
+1- Key index N down / Velocity V
+2- wait_time > start_envelop_duration and wait_time < wav_duration
+3- Key index N up
+
+* UC3 *
+Sequence:
+1- Key index N down / Velocity V
+2- wait_time > wav_duration
+3- Key index N up
+
+* UC4 *
+Sequence:
+1- V = Vhigh
+2- Key index N down / Velocity V
+3- wait_time > start_envelop_duration and wait_time < wav_duration
+4- Key index N up
+5- Repeat 1,2,3 with decreasing velocity. Stop for V=Vhigh.
+
+* UC5 *
+Sequence:
+1- Pedal down
+2- Key index N down / Velocity V
+3- wait_time_1
+4- Key index N up
+5- wait_time_2
+6- Pedal up
+
+* UC6 *
+Sequence:
+1- Key index N down / Velocity V
+2- wait_time_1
+3- Pedal down
+4- Key index N up
+5- wait_time_2
+6- Pedal up
+
+* UC7 *
+Sequence:
+1- Pedal down
+2- Pedal up
+3- Key index N down / Velocity V
+4- wait_time_1
+5- Key index N up
+6- wait_time_2
+
+* UC8 *
+Sequence:
+1- Key index N1 down / Velocity V
+2- wait_time_1
+3- Key index N2 down / Velocity V
+3- wait_time_2
+5- Key index N1 up
+6- wait_time_3
+7- Key index N2 up
+
+* UC9 *
+Sequence:
+1- Key index N1 down / Velocity V
+2- wait_time_1
+3- Key index N2 down / Velocity V
+3- wait_time_2
+5- Key index N2 up
+6- wait_time_3
+7- Key index N1 up
+
+* UC10 *
+Sequence:
+1- Key index N1 down / Velocity V
+2- wait_time_1
+3- Key index N2 down / Velocity V
+4- wait_time_1
+5- Key index N3 down / Velocity V
+6- wait_time_1
+...
+19- Key index N10 down / Velocity V
+20- wait_time_1
+
+21- wait_time_2
+22- Key index N1,N2..N10 up 
+23- wait_time_3
+
+Repeat sequence 10 times:
+- Loop 1: Step 1,2,21,22,23
+- Loop 2: Step 1,2,3,4,21,22,23
+- ...
+- Loop 10: Step 1,2,3,4..19,20,21,22,23
+
+* UC20 *
+Goal: Load all the 12 programs one by one.
+Procedure:
+- Close jumper J7
+- Power up the board
+- Connect Arduino serial line
+- Launch test20 on the Arduino.
+- For all programs, you must hear: "Programme en cours de chargement"..."Piano prêt".
+- For program 5..11, you must additionally hear some notes played (midi file).
+- Power cycle the board
+- At startup you must hear "Programme en cours de chargement", some notes of program 11 and "Piano prêt".
+
+* UC30 *
+Goal: Play one note.
+Procedure:
+- Asks the user to choose a key index N.
+- Key N down
+- Ask the user to type any key
+- Key N up
+
+* UC31 *
+Goal: Play all notes of the range.
+Procedure:
+1- Asks the user to choose a time T in millisecond to play each note.
+2- N = 0
+3- Key N down
+4- Wait T milliseconds
+5- Key N up
+6- N=N+1
+7- Wait 500 milliseconds
+8- Repeat steps 3..8 until N=84.
+
+
+
+
+
