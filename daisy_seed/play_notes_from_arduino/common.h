@@ -28,7 +28,7 @@ using namespace daisy::seed;
 #define SOUND_PROGRAM_CHARGING_IDX  1
 
 // Sounds
-#define NB_SOUNDS                   (NB_KEYS + NB_SPECIAL_SOUNDS)
+#define NB_SOUNDS                   (NB_SPECIAL_SOUNDS + NB_KEYS)
 
 /*************************************************************************************************
 * Types
@@ -48,6 +48,7 @@ typedef struct
     size_t pedal_up_pos;     // Define the position where the pedal was released.
     float volume;            // Define the amplification wich depends on the attack time.
     bool sound_end_soon;     // Define if the note is reaching the end of the sample.
+    bool loop_mode;          // Define if the note must be restarted when cur_playing_pos reaches the end.
 } TSoundData;
 
 /*************************************************************************************************

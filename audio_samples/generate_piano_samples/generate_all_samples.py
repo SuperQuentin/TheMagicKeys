@@ -14,6 +14,7 @@ For each row (note, sample_note, file_path):
 
 import argparse
 import csv
+import math
 import os
 import sys
 
@@ -42,6 +43,27 @@ def trim_trailing_silence(data, sample_rate, threshold_db=-50, minimum_duration=
     return data[:max(1, len(data) - trailing_samples)]
 
 
+def trim_sample(data, sample_rate, threshold_db, max_duration_ms):
+    """Apply the silence threshold and optional maximum duration."""
+    data = trim_trailing_silence(data, sample_rate, threshold_db=threshold_db)
+    if max_duration_ms is not None and max_duration_ms / 1000 < len(data) / sample_rate:
+        max_samples = int(sample_rate * (max_duration_ms / 1000))
+        if max_samples < 1:
+            raise ValueError("Maximum duration is shorter than one audio sample.")
+        data = data[:max_samples]
+    return data
+
+
+def positive_duration(value):
+    try:
+        duration = float(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("must be a positive number") from exc
+    if not math.isfinite(duration) or duration <= 0:
+        raise argparse.ArgumentTypeError("must be a finite positive number")
+    return duration
+
+
 def read_full_mapping(input_csv):
     """Read the (note, sample_note, file_path) rows produced by generate_full_mapping.py."""
     full_mapping = []
@@ -60,17 +82,17 @@ def build_output_file_name(file_name, sample_note, note, note_index):
     return f"{note_index:03d}_" + "_".join(parts) + ext
 
 
-def copy_sample(file_name, output_dir, note_index, threshold_db):
+def copy_sample(file_name, output_dir, note_index, threshold_db, max_duration_ms=None):
     """Write file_name as a mono WAV into output_dir."""
     output_file_name = f"{note_index:03d}_" + os.path.basename(file_name)
     output_path = os.path.join(output_dir, output_file_name)
     data, sample_rate = librosa.load(file_name, sr=None, mono=True)
-    data = trim_trailing_silence(data, sample_rate, threshold_db=threshold_db)
+    data = trim_sample(data, sample_rate, threshold_db, max_duration_ms)
     sf.write(output_path, data, sample_rate)
     return output_path
 
 
-def pitch_shift_sample(file_name, sample_note, note, output_dir, note_index, threshold_db):
+def pitch_shift_sample(file_name, sample_note, note, output_dir, note_index, threshold_db, max_duration_ms=None):
     """Pitch-shift file_name from sample_note to note and save it into output_dir."""
     n_steps = note_sort_key(note) - note_sort_key(sample_note)
 
@@ -81,7 +103,7 @@ def pitch_shift_sample(file_name, sample_note, note, output_dir, note_index, thr
 
     output_file_name = build_output_file_name(file_name, sample_note, note, note_index)
     output_path = os.path.join(output_dir, output_file_name)
-    y_shifted = trim_trailing_silence(y_shifted, sr, threshold_db=threshold_db)
+    y_shifted = trim_sample(y_shifted, sr, threshold_db, max_duration_ms)
     sf.write(output_path, y_shifted, sr)
     return output_path, n_steps
 
@@ -96,6 +118,12 @@ def main():
         default=-50,
         help="Trim trailing silence below this dB threshold (default: -50).",
     )
+    parser.add_argument(
+        "--max_duration_ms",
+        type=positive_duration,
+        default=None,
+        help="Maximum output duration in milliseconds (default: no limit).",
+    )
     args = parser.parse_args()
 
     os.makedirs(args.output_dir, exist_ok=True)
@@ -109,12 +137,12 @@ def main():
             continue
 
         if note == sample_note:
-            output_path = copy_sample(file_name, args.output_dir, note_index, args.threshold_db)
+            output_path = copy_sample(file_name, args.output_dir, note_index, args.threshold_db, args.max_duration_ms)
             total_size += os.path.getsize(output_path)
             print(f"{note:<4} copy          -> {output_path}")
         else:
             output_path, n_steps = pitch_shift_sample(
-                file_name, sample_note, note, args.output_dir, note_index, args.threshold_db
+                file_name, sample_note, note, args.output_dir, note_index, args.threshold_db, args.max_duration_ms
             )
             total_size += os.path.getsize(output_path)
             print(f"{note:<4} shift {n_steps:+d} st  -> {output_path}")

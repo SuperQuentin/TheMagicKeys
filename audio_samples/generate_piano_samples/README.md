@@ -67,6 +67,12 @@ Now produce the final audio library for all notes:
 python generate_all_samples.py concert_harp_notes_full.csv output_concert_harp
 ```
 
+Optionally, add `--max_duration_ms 3000` to limit each output to 3 seconds.
+The value must be positive and may include fractions of a millisecond. Without
+this option there is no duration limit. `--threshold_db` controls trailing
+silence trimming (default: -50 dB); the earlier of the silence cutoff and
+maximum duration determines the output length.
+
 `generate_all_samples.py` does the following:
 
 - copies a sample directly when the target note matches the source note

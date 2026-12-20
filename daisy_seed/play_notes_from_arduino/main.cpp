@@ -47,11 +47,14 @@ using namespace daisy::seed;
 // File defining the current program
 #define CURRENT_PROG_FILE_PATH "/piano_wav/current_prog"
 
+// File defining the configuration of a sound (e.g. loop_mode)
+#define SOUND_CONFIG_FILE_NAME "config"
+
 // Number of programs.
 // e.g. For 8 programs. 
 // Keys 0..3 allow to play 4 different sounds without demo. 
 // Keys 4..7 allow to play 4 different sounds with a demo.
-#define NB_PROGRAMS 12
+#define NB_PROGRAMS 14
 
 // Message received from arduino
 #define MAX_MESSAGE_SIZE 20
@@ -95,6 +98,7 @@ void display_all_sounds_data(void);
 uint8_t read_current_program(void);
 void write_current_program(uint8_t prog_idx);
 void play_special_sound(uint8_t sound_idx);
+void read_sound_bank_config(uint8_t sound_bank_idx);
 
 /*************************************************************************************************
 * Functions implementation
@@ -144,7 +148,8 @@ static void AudioCallback(AudioHandle::InterleavingInputBuffer in,
 
                 /* Before the note end, we simulate a normal release to avoid a click sound */
                 if (   (pCurSounds->last_sample_pos - pCurSounds->cur_playing_pos <= WAV_ENV_END_NB_SAMPLES)
-                    && (pCurSounds->sound_end_soon == false) )
+                    && (pCurSounds->sound_end_soon == false) 
+                    && (pCurSounds->loop_mode == false) )
                 {
                     pCurSounds->sound_end_soon = true;
                     pCurSounds->key_up_pos     = pCurSounds->cur_playing_pos;
@@ -192,7 +197,12 @@ static void AudioCallback(AudioHandle::InterleavingInputBuffer in,
                     
                     note_sig_float *= release_factor;
  
-                } // if (pCurSounds->key_up
+                } 
+                else if ((pCurSounds->loop_mode == true) && (pCurSounds->cur_playing_pos >= pCurSounds->last_sample_pos) )
+                {
+                    pCurSounds->cur_playing_pos = pCurSounds->first_sample_pos;
+
+                }// if (pCurSounds->key_up
                 
                 // Sum all the note signals (polyphony)
                 sig_float += note_sig_float;
@@ -274,7 +284,7 @@ void mount_sd_card(void)
 }
 
 /* Build the full path where the note wav files are located */
-void build_notes_wav_file_path(uint8_t sound_bank_idx, char* path_str)
+void build_sound_bank_path(uint8_t sound_bank_idx, char* path_str)
 {
     char index_str[3];
     
@@ -302,7 +312,7 @@ void build_notes_wav_notes_file_name_list(uint8_t sound_bank_idx)
     memset(index_str, 0, sizeof(index_str));
 
     // Build the search path
-    build_notes_wav_file_path(sound_bank_idx, search_path);
+    build_sound_bank_path(sound_bank_idx, search_path);
     g_hw.PrintLine("search_path=%s", search_path);
 
     // Open the directory containing the wav files.
@@ -382,7 +392,7 @@ void load_special_sounds_wav_files_in_ram(void)
     {
         // Current sound data
         pCurSound = &g_sounds[sound_idx];
-
+        
         // Build the full file path name
         strcpy(file_path_and_name, WAV_SPECIAL_SOUNDS_FILE_PATH);
         strcat(file_path_and_name, "/");
@@ -430,7 +440,7 @@ void load_notes_wav_files_in_ram(uint8_t sound_bank_idx)
         pCurNote = &g_sounds[NB_SPECIAL_SOUNDS + file_idx];
 
         // Build the full file path
-        build_notes_wav_file_path(sound_bank_idx, file_path_and_name);
+        build_sound_bank_path(sound_bank_idx, file_path_and_name);
         strcat(file_path_and_name, "/");
         strcat(file_path_and_name, &g_wav_notes_file_name_list[file_idx * MAX_FILE_NAME_LEN]);
         g_hw.PrintLine("file_path_and_name=%s", file_path_and_name);
@@ -712,6 +722,10 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
         // Compute sound bank and demo mode
         sound_bank_idx = prog_index % (NB_PROGRAMS / 2);
         demo_mode = (prog_index >= (NB_PROGRAMS / 2));
+
+        // Read sound bank configuration
+        g_hw.PrintLine("Read sound bank configuration...");
+        read_sound_bank_config(sound_bank_idx);
 
         // Build a sorted list of wav file name (one per note).
         g_hw.PrintLine("Building the list of wav files...");
@@ -1024,6 +1038,59 @@ uint8_t read_current_program(void)
     return cur_prog_idx;
 }
 
+/* Read the file defining the current bank configuration */
+void read_sound_bank_config(uint8_t sound_bank_idx)
+{
+    char file_path[MAX_FILE_PATH_LEN];
+    static FIL SDFile;
+    FRESULT result;
+    bool loop_mode = false;
+    static uint8_t byte_read;
+    static UINT nb_bytes_read;
+
+    // Build the file path
+    build_sound_bank_path(sound_bank_idx, file_path);
+    strcat(file_path, "/");
+    strcat(file_path, SOUND_CONFIG_FILE_NAME);
+
+    g_hw.PrintLine("Sound config file_path=%s", file_path);
+
+    // Read the file content
+    result = f_open(&SDFile, file_path, FA_READ);
+
+    if (result == FR_OK)
+    {
+        result = f_read(&SDFile, &byte_read, 1, &nb_bytes_read);
+
+        if ((result == FR_OK) && (nb_bytes_read == 1))
+        {
+            loop_mode = (byte_read == 1);
+        } 
+        else
+        {
+            g_hw.PrintLine("f_read result KO. result=%d nb_bytes_read=%d", result, nb_bytes_read);    
+        }
+
+        result = f_close(&SDFile);
+        if (result != FR_OK)
+        {
+            g_hw.PrintLine("f_close result KO. result=%d", result);
+        }
+    }
+    else
+    {
+        g_hw.PrintLine("f_open result KO. result=%d", result);
+    }
+
+    g_hw.PrintLine("loop_mode=%d", loop_mode);
+
+    // Set the parameter loop_mode for all the notes of the current sound.
+    for (uint8_t sound_idx = 0; sound_idx < NB_SOUNDS; sound_idx++)
+    {
+        g_sounds[NB_SPECIAL_SOUNDS + sound_idx].loop_mode = loop_mode;
+    }
+}
+
 /* Main program */
 int main(void)
 {
@@ -1057,6 +1124,10 @@ int main(void)
     // Compute sound bank and demo mode
     sound_bank_idx = cur_prog_idx % (NB_PROGRAMS / 2);
     demo_mode = (cur_prog_idx >= (NB_PROGRAMS / 2));
+
+    // Read sound bank configuration
+    g_hw.PrintLine("Read sound bank configuration...");
+    read_sound_bank_config(sound_bank_idx);
 
     // Read special wav files and load them in RAM.
     g_hw.PrintLine("Loading special wav files in RAM...");
