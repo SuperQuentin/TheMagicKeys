@@ -2,7 +2,7 @@
 TARGET = play_notes_from_arduino
 
 # Sources
-CPP_SOURCES = main.cpp common.cpp play_midi_files.cpp
+CPP_SOURCES = main.cpp common.cpp play_midi_files.cpp sd_card_management.cpp
 
 # Library Locations
 LIBDAISY_DIR = ../../../daisy_seed/libDaisy/

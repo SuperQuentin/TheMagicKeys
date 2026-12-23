@@ -23,13 +23,12 @@ using namespace daisy::seed;
 /*************************************************************************************************
 * Variables
 *************************************************************************************************/
-
 // Variables to read and load the midi files
-char           g_midi_file_name_list[MIDI_FILE_MAX_NB * MAX_FILE_NAME_LEN];
-uint8_t        g_nb_midi_files;
+static char    s_midi_file_name_list[MIDI_FILE_MAX_NB * MAX_FILE_NAME_LEN];
+static uint8_t s_nb_midi_files;
 
 // Buffer in external RAM containing the data of a MIDI file.
-uint8_t        DSY_SDRAM_BSS g_midi_file_data[MAX_MIDI_FILE_SIZE];
+static uint8_t  DSY_SDRAM_BSS s_midi_file_data[MAX_MIDI_FILE_SIZE];
 
 /*************************************************************************************************
 * Functions implementation
@@ -82,17 +81,17 @@ void build_midi_file_name_list(void)
             g_hw.PrintLine("MIDI file found:%s", finf.fname);
             
             // Copy the file name to the list
-            strcpy(&g_midi_file_name_list[file_index * MAX_FILE_NAME_LEN], finf.fname);
+            strcpy(&s_midi_file_name_list[file_index * MAX_FILE_NAME_LEN], finf.fname);
             file_index++;
             
-            g_hw.PrintLine("g_nb_midi_files=%ld", file_index);
+            g_hw.PrintLine("s_nb_midi_files=%ld", file_index);
         }
 
     } // End while
     
     f_closedir(&dir);
 
-    g_nb_midi_files = file_index;
+    s_nb_midi_files = file_index;
 }
 
 // Read and load the midi file data in external RAM.
@@ -107,14 +106,14 @@ void load_midi_file_in_ram(uint8_t file_idx)
     // Build the full file path name
     strcpy(file_path_and_name, MIDI_FILE_PATH);
     strcat(file_path_and_name, "/");
-    strcat(file_path_and_name, &g_midi_file_name_list[file_idx * MAX_FILE_NAME_LEN]);
+    strcat(file_path_and_name, &s_midi_file_name_list[file_idx * MAX_FILE_NAME_LEN]);
     g_hw.PrintLine("file_path_and_name=%s", file_path_and_name);
 
     result = f_open(&SDFile, file_path_and_name, FA_READ);
     if (result == FR_OK)
     {   file_size = f_size(&SDFile);
 
-        result = f_read(&SDFile, g_midi_file_data, file_size, &bytesRead);
+        result = f_read(&SDFile, s_midi_file_data, file_size, &bytesRead);
         if (result != FR_OK)
         {
             g_hw.PrintLine("f_read result KO. result=%d", result);
@@ -222,22 +221,22 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
     // Header
     g_hw.PrintLine("** HEADER **");
 
-    header_len = u32_from_bytes_big(&g_midi_file_data[4]);
+    header_len = u32_from_bytes_big(&s_midi_file_data[4]);
     g_hw.PrintLine("header_len=%d", header_len);
 
-    if ((memcmp(&g_midi_file_data[0], "MThd", 4) != 0) || header_len != 6)
+    if ((memcmp(&s_midi_file_data[0], "MThd", 4) != 0) || header_len != 6)
     {
         g_hw.PrintLine("MIDI parsing error.");
         return;
     }
 
-    file_format = u16_from_bytes_big(&g_midi_file_data[8]);
+    file_format = u16_from_bytes_big(&s_midi_file_data[8]);
     g_hw.PrintLine("file_format=%d", file_format);
 
-    nb_tracks = u16_from_bytes_big(&g_midi_file_data[10]);
+    nb_tracks = u16_from_bytes_big(&s_midi_file_data[10]);
     g_hw.PrintLine("nb_tracks=%d", nb_tracks);
 
-    time_unit = u16_from_bytes_big(&g_midi_file_data[12]);
+    time_unit = u16_from_bytes_big(&s_midi_file_data[12]);
     g_hw.PrintLine("time_unit=%d", time_unit);
 
     idx += 14;
@@ -252,7 +251,7 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
             stop_playing = true;
         }
 
-        if (memcmp(&g_midi_file_data[idx], "MTrk", 4) != 0)
+        if (memcmp(&s_midi_file_data[idx], "MTrk", 4) != 0)
         {
             g_hw.PrintLine("End of all tracks");
             break;
@@ -261,7 +260,7 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
     
         g_hw.PrintLine("** TRACK CHUNK **");
 
-        track_len = u32_from_bytes_big(&g_midi_file_data[idx]);
+        track_len = u32_from_bytes_big(&s_midi_file_data[idx]);
         g_hw.PrintLine("track_len=%d", track_len);
         idx += 4;
         
@@ -276,7 +275,7 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
             }
 
             // v_time
-            midi_decode_var_length_param(&g_midi_file_data[idx], &value, &len);
+            midi_decode_var_length_param(&s_midi_file_data[idx], &value, &len);
             g_hw.PrintLine("v_time=%d, len=%d", value, len);
             idx += len;
             
@@ -284,24 +283,24 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
             System::Delay(time_ms);
             g_hw.PrintLine("time_ms=%d", time_ms);
 
-            if (g_midi_file_data[idx] == 0xFF)
+            if (s_midi_file_data[idx] == 0xFF)
             {
                 idx += 1;
                 g_hw.PrintLine("META EVENT");
                 
                 // meta_type
-                meta_type = g_midi_file_data[idx];
+                meta_type = s_midi_file_data[idx];
                 idx += 1;
                 g_hw.PrintLine("meta_type=0x%x", meta_type);
                 
                 // v_length
-                midi_decode_var_length_param(&g_midi_file_data[idx], &v_length, &len);
+                midi_decode_var_length_param(&s_midi_file_data[idx], &v_length, &len);
                 idx += len;
                 g_hw.PrintLine("v_length=%d", v_length);
                 
                 idx += v_length;
             } 
-            else if ((g_midi_file_data[idx] >= 0xF0) && (g_midi_file_data[idx] <= 0xF7))
+            else if ((s_midi_file_data[idx] >= 0xF0) && (s_midi_file_data[idx] <= 0xF7))
             {
                 idx += 1;
                 g_hw.PrintLine("SYSEX EVENT");
@@ -311,7 +310,7 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
                 g_hw.PrintLine("MIDI EVENT");
                 
                 // Status
-                status = g_midi_file_data[idx];
+                status = s_midi_file_data[idx];
                 idx += 1;
                 
                 status_msb = status & 0xF0;
@@ -370,13 +369,13 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
                 // Data bytes
                 if (nb_data_bytes >= 1)
                 {
-                    data_byte_1 = g_midi_file_data[idx];
+                    data_byte_1 = s_midi_file_data[idx];
                     idx += 1;
                 } // if (nb_data_bytes >= 1)
 
                 if (nb_data_bytes >= 2)
                 {
-                    data_byte_2 = g_midi_file_data[idx];
+                    data_byte_2 = s_midi_file_data[idx];
                     idx += 1;
                 } // if (nb_data_bytes >= 2)
                 
@@ -416,7 +415,7 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
                     }
                 }
             
-            } // if (g_midi_file_data[idx] == 0xFF)
+            } // if (s_midi_file_data[idx] == 0xFF)
 
             if (idx - start_track_idx >= track_len)
             {
@@ -457,7 +456,7 @@ void play_all_midi_files(void)
     toggle_right_led();
     build_midi_file_name_list();
 
-    for (uint8_t file_idx=0; file_idx < g_nb_midi_files; file_idx++)
+    for (uint8_t file_idx=0; file_idx < s_nb_midi_files; file_idx++)
     {
         g_hw.PrintLine("Load a MIDI file in RAM...");
         toggle_right_led();

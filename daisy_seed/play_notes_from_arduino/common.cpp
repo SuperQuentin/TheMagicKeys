@@ -20,6 +20,9 @@ DaisySeed      g_hw;
 // Variable defining all the notes and special sounds. 
 TSoundData     g_sounds[NB_SOUNDS];
 
+// Buffer in external RAM containing all the samples
+int16_t        DSY_SDRAM_BSS g_sample_data[MAX_WAV_DATA_SIZE_WORD];
+
 /*************************************************************************************************
 * Functions implementation
 *************************************************************************************************/

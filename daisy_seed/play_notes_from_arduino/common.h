@@ -30,6 +30,10 @@ using namespace daisy::seed;
 // Sounds
 #define NB_SOUNDS                   (NB_SPECIAL_SOUNDS + NB_KEYS)
 
+// Max wav files size
+#define MAX_WAV_DATA_SIZE_BYTES (60*1000*1000) // 60 Mbytes 
+#define MAX_WAV_DATA_SIZE_WORD (MAX_WAV_DATA_SIZE_BYTES / 2)
+
 /*************************************************************************************************
 * Types
 *************************************************************************************************/
@@ -55,11 +59,9 @@ typedef struct
 /*************************************************************************************************
 * Variables 
 *************************************************************************************************/
-// Daisy Seed hardware
 extern DaisySeed      g_hw;
-
-// Variable defining all the notes and special sounds. 
 extern TSoundData     g_sounds[NB_SOUNDS];
+extern int16_t        DSY_SDRAM_BSS g_sample_data[MAX_WAV_DATA_SIZE_WORD];
 
 /*************************************************************************************************
 * Functions 

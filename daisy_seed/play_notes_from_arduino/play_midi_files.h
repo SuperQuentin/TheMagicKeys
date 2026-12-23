@@ -1,5 +1,5 @@
 /* 
- *  Header file of play_midi_files.c. See this file for more details
+ *  Header file of play_midi_files.cpp. See this file for more details
  */ 
 #ifndef PLAY_MIDI_FILES
 #define PLAY_MIDI_FILES
@@ -7,7 +7,7 @@
 /*************************************************************************************************
 * Includes
 *************************************************************************************************/
-#include "daisy_seed.h"
+#include <stdlib.h>
 
 /*************************************************************************************************
 * Defines
