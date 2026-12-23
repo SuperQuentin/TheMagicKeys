@@ -291,12 +291,10 @@ void test10()
 
 void test20()
 {
-  const unsigned char nb_programs = 12;  
+  const unsigned char nb_programs = 20;  
   unsigned char daisy_key_idx;
   unsigned char arduino_key_idx;
   
-  Serial.println("Start test20");
-
   for (daisy_key_idx=0; daisy_key_idx<nb_programs; daisy_key_idx++)
   {
     arduino_key_idx = daisy_to_arduino_key_index(daisy_key_idx);
@@ -315,8 +313,6 @@ void test20()
       delay(5000);
     }
   }
-
-  Serial.println("End test20");
 }
 
 int daisy_to_arduino_key_index(int daisy_key_idx)

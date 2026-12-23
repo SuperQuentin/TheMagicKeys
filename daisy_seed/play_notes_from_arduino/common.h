@@ -49,6 +49,7 @@ typedef struct
     float volume;            // Define the amplification wich depends on the attack time.
     bool sound_end_soon;     // Define if the note is reaching the end of the sample.
     bool loop_mode;          // Define if the note must be restarted when cur_playing_pos reaches the end.
+    bool first_loop;         // Define if it is the fisrt loop when loop_mode = true.
 } TSoundData;
 
 /*************************************************************************************************

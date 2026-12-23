@@ -31,12 +31,14 @@ using namespace daisy::seed;
 #define MAX_NB_SIMULTANEOUS_NOTES   10      // 10 notes at 100% volume can be played without saturation.
 #define WAV_ENV_START_MS            10      // Wav enveloppe for the attack in milliseconds. 
 #define WAV_ENV_END_MS              250     // Wav enveloppe for the release in milliseconds.
+#define WAV_LOOP_START              500     // The loops restart 500 milliseconds after the wav start. 
 #define SAMPLE_RATE_HZ              44000   // Hertz
 #define MAX_ATTACK_TIME             100000  // Maximum key velocity (arbitrary unit based on arduino time).
 #define MIN_ATTACK_TIME             10000   // Minimum key velocity (arbitrary unit based on arduino time).
 #define PEDAL_KEY_IDX               85      // We consider for convenience that the pedal key is the 86th key.
 #define WAV_ENV_START_NB_SAMPLES    ((SAMPLE_RATE_HZ * WAV_ENV_START_MS) / 1000) // Conversion from ms to nb of samples
 #define WAV_ENV_END_NB_SAMPLES      ((SAMPLE_RATE_HZ * WAV_ENV_END_MS) / 1000)   // Conversion from ms to nb of samples
+#define WAV_LOOP_START_NB_SAMPLES   ((SAMPLE_RATE_HZ * WAV_LOOP_START) / 1000)   // Conversion from ms to nb of samples
 
 // Wav files on the SD card
 #define WAV_NOTES_BASE_FILE_PATH "/piano_wav"
@@ -52,9 +54,9 @@ using namespace daisy::seed;
 
 // Number of programs.
 // e.g. For 8 programs. 
-// Keys 0..3 allow to play 4 different sounds without demo. 
-// Keys 4..7 allow to play 4 different sounds with a demo.
-#define NB_PROGRAMS 14
+// Keys 0..3 allow to play 4 sounds without demo. 
+// Keys 4..7 allow to play the same 4 sounds with a demo.
+#define NB_PROGRAMS 20
 
 // Message received from arduino
 #define MAX_MESSAGE_SIZE 20
@@ -139,14 +141,18 @@ static void AudioCallback(AudioHandle::InterleavingInputBuffer in,
                 // Attack
                 // The attack factor avoids a tick sound at the note start.
                 // It is a linear wav enveloppe applied at the note start.
-                if (pCurSounds->cur_playing_pos - pCurSounds->first_sample_pos < WAV_ENV_START_NB_SAMPLES)
+                // In loop_mode, we apply this effect only for the first loop.
+                if (    (pCurSounds->cur_playing_pos - pCurSounds->first_sample_pos < WAV_ENV_START_NB_SAMPLES)
+                     && (pCurSounds->first_loop == true)) 
                 {
                     attack_factor = (float)(pCurSounds->cur_playing_pos - pCurSounds->first_sample_pos);
                     attack_factor /= (float)WAV_ENV_START_NB_SAMPLES;
                     note_sig_float *= attack_factor;
                 }
 
-                /* Before the note end, we simulate a normal release to avoid a click sound */
+                /* Before the note end, we simulate a normal release to avoid a click sound. 
+                   In loop_mode, we don't do that.
+                */
                 if (   (pCurSounds->last_sample_pos - pCurSounds->cur_playing_pos <= WAV_ENV_END_NB_SAMPLES)
                     && (pCurSounds->sound_end_soon == false) 
                     && (pCurSounds->loop_mode == false) )
@@ -176,7 +182,13 @@ static void AudioCallback(AudioHandle::InterleavingInputBuffer in,
                         release_pos = pCurSounds->key_up_pos;
                     }
 
-                    if (pCurSounds->cur_playing_pos - release_pos >= WAV_ENV_END_NB_SAMPLES)
+                    // For the loop_mode, we take into account the case of a loop transition during release.
+                    if (   (   (pCurSounds->cur_playing_pos > release_pos) // No loop transition
+                            && (pCurSounds->cur_playing_pos - release_pos >= WAV_ENV_END_NB_SAMPLES)) 
+                        || (   (pCurSounds->cur_playing_pos < release_pos) // Loop transition case
+                            && ((pCurSounds->last_sample_pos - release_pos + pCurSounds->cur_playing_pos - 
+                                 pCurSounds->first_sample_pos - WAV_LOOP_START_NB_SAMPLES) >= WAV_ENV_END_NB_SAMPLES)) 
+                       ) 
                     {
                         // End of the release or end of the note -> data re-initialisation.
                         pCurSounds->cur_playing_pos = pCurSounds->first_sample_pos;
@@ -187,6 +199,7 @@ static void AudioCallback(AudioHandle::InterleavingInputBuffer in,
                         pCurSounds->sound_end_soon  = false;
                         pCurSounds->volume          = 0.0;
                         release_factor              = 0.0;
+                        pCurSounds->first_loop      = true;
                     }
                     else
                     {
@@ -198,9 +211,13 @@ static void AudioCallback(AudioHandle::InterleavingInputBuffer in,
                     note_sig_float *= release_factor;
  
                 } 
-                else if ((pCurSounds->loop_mode == true) && (pCurSounds->cur_playing_pos >= pCurSounds->last_sample_pos) )
+                
+                // Loop transition
+                if (   (pCurSounds->loop_mode == true) 
+                    && (pCurSounds->cur_playing_pos >= pCurSounds->last_sample_pos) )
                 {
-                    pCurSounds->cur_playing_pos = pCurSounds->first_sample_pos;
+                    pCurSounds->cur_playing_pos = pCurSounds->first_sample_pos + WAV_LOOP_START_NB_SAMPLES;
+                    pCurSounds->first_loop = false;
 
                 }// if (pCurSounds->key_up
                 
@@ -235,6 +252,7 @@ void initialize_global_variables(void)
     {
         g_sounds[idx].key_up = true;
         g_sounds[idx].volume = 0.0;
+        g_sounds[idx].first_loop = true;
     }
     memset(g_wav_notes_file_name_list, 0, sizeof(g_wav_notes_file_name_list));
     
@@ -406,7 +424,7 @@ void load_special_sounds_wav_files_in_ram(void)
         // For each sound record the position of the first sample, last sample and number of samples.
         pCurSound->first_sample_pos = cur_sound_pos;
         pCurSound->nb_samples = wav_data_size_bytes / 2; // bytes to word size
-        pCurSound->last_sample_pos = pCurSound->first_sample_pos + pCurSound->nb_samples;
+        pCurSound->last_sample_pos = pCurSound->first_sample_pos + pCurSound->nb_samples - 1;
         
         // Initialise some fields with the first sample position.
         pCurSound->cur_playing_pos = pCurSound->first_sample_pos;
@@ -1085,7 +1103,7 @@ void read_sound_bank_config(uint8_t sound_bank_idx)
     g_hw.PrintLine("loop_mode=%d", loop_mode);
 
     // Set the parameter loop_mode for all the notes of the current sound.
-    for (uint8_t sound_idx = 0; sound_idx < NB_SOUNDS; sound_idx++)
+    for (uint8_t sound_idx = 0; sound_idx < NB_KEYS; sound_idx++)
     {
         g_sounds[NB_SPECIAL_SOUNDS + sound_idx].loop_mode = loop_mode;
     }
