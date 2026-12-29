@@ -63,7 +63,10 @@ typedef enum {KEY_UP_MSG, KEY_DOWN_MSG} e_msg_type;
 * Variables
 *************************************************************************************************/
 // Define if the pedal is up or down.
-static bool s_pedal_up;               
+static bool s_pedal_up; 
+
+// Number of sound banks on the SD card.
+static uint8_t s_number_of_sound_banks;
 
 /*************************************************************************************************
 * Local functions declaration
@@ -494,15 +497,15 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
 
         // Compute program index and save it on SD card
         g_hw.PrintLine("Programming mode");
-        prog_index = key_index % NB_PROGRAMS;
+        prog_index = key_index % (s_number_of_sound_banks * 2);
         g_hw.PrintLine("Program index selected=%d", prog_index);
         
         g_hw.PrintLine("Writing program index on SD card...");
         write_current_program(prog_index);
 
         // Compute sound bank and demo mode
-        sound_bank_idx = prog_index % (NB_PROGRAMS / 2);
-        demo_mode = (prog_index >= (NB_PROGRAMS / 2));
+        sound_bank_idx = prog_index % s_number_of_sound_banks;
+        demo_mode = (prog_index >= s_number_of_sound_banks);
 
         // Read sound bank configuration
         g_hw.PrintLine("Read sound bank configuration...");
@@ -714,14 +717,19 @@ int main(void)
     toggle_right_led();
     mount_sd_card();
 
+    // Read the number of sound banks
+    g_hw.PrintLine("Read number of sound banks...");
+    s_number_of_sound_banks = read_number_of_sound_banks();
+    g_hw.PrintLine("s_number_of_sound_banks=%d", s_number_of_sound_banks);
+
     // Read current prog
     g_hw.PrintLine("Read current prog...");
     cur_prog_idx = read_current_program();
     g_hw.PrintLine("cur_prog_idx=%d", cur_prog_idx);
-    
+
     // Compute sound bank and demo mode
-    sound_bank_idx = cur_prog_idx % (NB_PROGRAMS / 2);
-    demo_mode = (cur_prog_idx >= (NB_PROGRAMS / 2));
+    sound_bank_idx = cur_prog_idx % s_number_of_sound_banks;
+    demo_mode = (cur_prog_idx >= s_number_of_sound_banks);
 
     // Read sound bank configuration
     g_hw.PrintLine("Read sound bank configuration...");

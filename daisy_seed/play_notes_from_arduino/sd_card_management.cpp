@@ -16,6 +16,9 @@
 // File defining the current program
 #define CURRENT_PROG_FILE_PATH "/piano_wav/current_prog"
 
+// File defining the number of sound banks.
+#define NB_SOUND_BANKS_FILE_PATH "/piano_wav/number_sound_banks"
+
 // File defining the configuration of a sound (e.g. loop_mode)
 #define SOUND_CONFIG_FILE_NAME "config"
 
@@ -75,28 +78,33 @@ void mount_sd_card(void)
         g_hw.PrintLine("f_mount result KO");
     }
 }
+
 /* Read the file defining the current program index. */
-uint8_t read_current_program(void)
+static uint8_t read_one_byte_in_bin_file(const char* file_path, uint32_t offset)
 {
     static FIL SDFile;
     FRESULT result;
-    uint8_t cur_prog_idx = 1;
-    static uint8_t byte_read;
+    static uint8_t byte_read = 0;
     static UINT nb_bytes_read;
 
-    result = f_open(&SDFile, CURRENT_PROG_FILE_PATH, FA_READ);
+    result = f_open(&SDFile, file_path, FA_READ);
 
     if (result == FR_OK)
     {
-        result = f_read(&SDFile, &byte_read, 1, &nb_bytes_read);
+        result = f_lseek(&SDFile, offset);
 
-        if ((result == FR_OK) && (nb_bytes_read == 1))
+        if (result == FR_OK)
         {
-            cur_prog_idx = byte_read;
+            result = f_read(&SDFile, &byte_read, 1, &nb_bytes_read);
+
+            if ((result != FR_OK) || (nb_bytes_read != 1))
+            {
+                g_hw.PrintLine("f_read result KO. result=%d nb_bytes_read=%d", result, nb_bytes_read);    
+            }
         } 
         else
         {
-            g_hw.PrintLine("f_read result KO. result=%d nb_bytes_read=%d", result, nb_bytes_read);    
+            g_hw.PrintLine("f_lseek result KO. result=%d", result);    
         }
 
         result = f_close(&SDFile);
@@ -110,7 +118,19 @@ uint8_t read_current_program(void)
         g_hw.PrintLine("f_open result KO. result=%d", result);
     }
 
-    return cur_prog_idx;
+    return byte_read;
+}
+
+/* Read the file defining the number of banks */
+uint8_t read_number_of_sound_banks(void)
+{
+    return read_one_byte_in_bin_file(NB_SOUND_BANKS_FILE_PATH, 0);
+}
+
+/* Read the file defining the current program index. */
+uint8_t read_current_program(void)
+{
+    return read_one_byte_in_bin_file(CURRENT_PROG_FILE_PATH, 0);
 }
 
 /* Update the file defining the current program index. */
@@ -155,46 +175,18 @@ void write_current_program(uint8_t prog_idx)
 void read_sound_bank_config(uint8_t sound_bank_idx)
 {
     char file_path[MAX_FILE_PATH_LEN];
-    static FIL SDFile;
-    FRESULT result;
     bool loop_mode = false;
-    static uint8_t byte_read;
-    static UINT nb_bytes_read;
+    uint8_t byte_read;
 
     // Build the file path
     build_sound_bank_path(sound_bank_idx, file_path);
     strcat(file_path, "/");
     strcat(file_path, SOUND_CONFIG_FILE_NAME);
-
     g_hw.PrintLine("Sound config file_path=%s", file_path);
 
     // Read the file content
-    result = f_open(&SDFile, file_path, FA_READ);
-
-    if (result == FR_OK)
-    {
-        result = f_read(&SDFile, &byte_read, 1, &nb_bytes_read);
-
-        if ((result == FR_OK) && (nb_bytes_read == 1))
-        {
-            loop_mode = (byte_read == 1);
-        } 
-        else
-        {
-            g_hw.PrintLine("f_read result KO. result=%d nb_bytes_read=%d", result, nb_bytes_read);    
-        }
-
-        result = f_close(&SDFile);
-        if (result != FR_OK)
-        {
-            g_hw.PrintLine("f_close result KO. result=%d", result);
-        }
-    }
-    else
-    {
-        g_hw.PrintLine("f_open result KO. result=%d", result);
-    }
-
+    byte_read = read_one_byte_in_bin_file(file_path, 0);
+    loop_mode = (byte_read == 1);
     g_hw.PrintLine("loop_mode=%d", loop_mode);
 
     // Set the parameter loop_mode for all the notes of the current sound.

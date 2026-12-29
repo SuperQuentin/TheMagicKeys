@@ -22,6 +22,7 @@ void mount_sd_card(void);
 
 uint8_t read_current_program(void);
 void write_current_program(uint8_t prog_idx);
+uint8_t read_number_of_sound_banks(void);
 void read_sound_bank_config(uint8_t sound_bank_idx);
 
 void build_sound_bank_path(uint8_t sound_bank_idx, char* path_str);
