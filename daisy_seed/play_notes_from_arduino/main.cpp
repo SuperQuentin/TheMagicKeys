@@ -41,12 +41,6 @@ using namespace daisy::seed;
 #define WAV_ENV_END_NB_SAMPLES      ((SAMPLE_RATE_HZ * WAV_ENV_END_MS) / 1000)   // Conversion from ms to nb of samples
 #define WAV_LOOP_START_NB_SAMPLES   ((SAMPLE_RATE_HZ * WAV_LOOP_START) / 1000)   // Conversion from ms to nb of samples
 
-// Number of programs.
-// e.g. For 8 programs. 
-// Keys 0..3 allow to play 4 sounds without demo. 
-// Keys 4..7 allow to play the same 4 sounds with a demo.
-#define NB_PROGRAMS 20
-
 // Message received from arduino
 #define MAX_MESSAGE_SIZE 20
 
@@ -57,13 +51,23 @@ using namespace daisy::seed;
 #define WAIT_UART_HOST_CONNECTION_TO_START 0
 
 // Message received from arduino
-typedef enum {KEY_UP_MSG, KEY_DOWN_MSG} e_msg_type;
+typedef enum 
+{ KEY_UP_MSG, KEY_DOWN_MSG 
+} e_msg_type;
+
+// Starting modes
+typedef enum 
+{ STARTING_MODE_WITHOUT_DEMO, STARTING_MODE_WITH_SHORT_DEMO, STARTING_MODE_WITH_LONG_DEMO
+} e_starting_mode;
 
 /*************************************************************************************************
 * Variables
 *************************************************************************************************/
 // Define if the pedal is up or down.
 static bool s_pedal_up; 
+
+// Define if the UART must be initialized.
+static bool s_initialize_uart;
 
 // Number of sound banks on the SD card.
 static uint8_t s_number_of_sound_banks;
@@ -78,6 +82,7 @@ uint8_t read_current_program(void);
 void write_current_program(uint8_t prog_idx);
 void play_special_sound(uint8_t sound_idx);
 void read_sound_bank_config(uint8_t sound_bank_idx);
+void compute_bank_idx_and_starting_mode(uint8_t prog_idx, uint8_t *p_sound_bank_idx, e_starting_mode* p_starting_mode);
 
 /*************************************************************************************************
 * Functions implementation
@@ -222,6 +227,7 @@ static void AudioCallback(AudioHandle::InterleavingInputBuffer in,
 void initialize_global_variables(void)
 {
     s_pedal_up = true;
+    s_initialize_uart = true;
     
     // We consider that fields of type bool are false when set to 0.
     memset(g_sounds, 0, sizeof(g_sounds));
@@ -338,6 +344,7 @@ int receive_msg_on_uart(UartHandler* p_uart, char msg_rec[MAX_MESSAGE_SIZE])
     if ( (char_idx >= MAX_MESSAGE_SIZE) || (uart_result != UartHandler::Result::OK)) 
     {
         result = -1;
+        s_initialize_uart = true; 
     }
     
     msg_rec[char_idx] = 0; // Null terminated string
@@ -487,9 +494,9 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
 {
     uint8_t prog_index;
     uint8_t sound_bank_idx;
-    bool demo_mode;
+    e_starting_mode starting_mode;
 
-    if (msg_type == KEY_UP_MSG) 
+    if (msg_type == KEY_DOWN_MSG) 
     {
         // Play sound "Program charging"
         g_hw.PrintLine("Play the sound program charging...");
@@ -497,15 +504,14 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
 
         // Compute program index and save it on SD card
         g_hw.PrintLine("Programming mode");
-        prog_index = key_index % (s_number_of_sound_banks * 2);
+        prog_index = key_index % (s_number_of_sound_banks * 3);
         g_hw.PrintLine("Program index selected=%d", prog_index);
         
         g_hw.PrintLine("Writing program index on SD card...");
         write_current_program(prog_index);
 
-        // Compute sound bank and demo mode
-        sound_bank_idx = prog_index % s_number_of_sound_banks;
-        demo_mode = (prog_index >= s_number_of_sound_banks);
+        // Compute sound bank and starting mode
+        compute_bank_idx_and_starting_mode(prog_index, &sound_bank_idx, &starting_mode);
 
         // Read sound bank configuration
         g_hw.PrintLine("Read sound bank configuration...");
@@ -521,16 +527,24 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
         toggle_right_led();
         load_notes_wav_files_in_ram(sound_bank_idx);
 
-        // Play all midi files in demo mode
-        if (demo_mode == true)
+        // Play a midi file in demo mode
+        if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO)
         {
-            g_hw.PrintLine("Play midi file...");
+            g_hw.PrintLine("Play some notes from a midi file...");
             play_one_midi_file(0, 1, 57);
+        }
+        else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO)
+        {
+            g_hw.PrintLine("Play a midi file...");
+            play_one_midi_file(0, 1, 0xFFFFFFFF);
         }
 
         // Play sound "Piano ready"
         g_hw.PrintLine("Play the sound piano ready...");
         play_special_sound(SOUND_READY_IDX);
+
+        // Re-initialize the UART to avoid a problem of uart reception error after programming mode.
+        s_initialize_uart = true;
     }
 }
 
@@ -599,6 +613,11 @@ void play_notes_received_from_arduino(UartHandler* p_uart)
             
             } // if (result == 0)
         } // if (result == 0)
+        
+        if (s_initialize_uart == true)
+        {
+            break;
+        }
     } // while(true)
 }
 
@@ -682,6 +701,30 @@ void display_sound_data(uint16_t idx)
     g_hw.PrintLine("pup_pos=%d", g_sounds[idx].pedal_up_pos - first_pos);
 }
 
+/*  Compute sound bank and demo mode
+    e.g. For 4 sound banks. 
+    Keys 0..3  allow to play 4 sounds without demo. 
+    Keys 4..7  allow to play the same 4 sounds with a short demo.
+    Keys 8..11 allow to play the same 4 sounds with a long demo.
+*/
+void compute_bank_idx_and_starting_mode(uint8_t prog_idx, uint8_t *p_sound_bank_idx, 
+                                        e_starting_mode* p_starting_mode)
+{
+    *p_sound_bank_idx = prog_idx % s_number_of_sound_banks;
+    if (prog_idx < s_number_of_sound_banks)
+    {
+        *p_starting_mode = STARTING_MODE_WITHOUT_DEMO;
+    }
+    else if (prog_idx < 2 * s_number_of_sound_banks)
+    {
+        *p_starting_mode = STARTING_MODE_WITH_SHORT_DEMO;
+    }
+    else
+    {
+        *p_starting_mode = STARTING_MODE_WITH_LONG_DEMO;
+    }
+}
+
 /* Display data of all sounds. Useful for debugging.
    Positions are displayed relatively to the first position.*/
 void display_all_sounds_data(void)
@@ -698,7 +741,7 @@ int main(void)
     static UartHandler uart;
     uint8_t cur_prog_idx;
     uint8_t sound_bank_idx;
-    bool demo_mode;
+    e_starting_mode starting_mode;
 
     // Initialise global variables
     initialize_global_variables();
@@ -727,9 +770,8 @@ int main(void)
     cur_prog_idx = read_current_program();
     g_hw.PrintLine("cur_prog_idx=%d", cur_prog_idx);
 
-    // Compute sound bank and demo mode
-    sound_bank_idx = cur_prog_idx % s_number_of_sound_banks;
-    demo_mode = (cur_prog_idx >= s_number_of_sound_banks);
+    // Compute sound bank and starting mode
+    compute_bank_idx_and_starting_mode(cur_prog_idx, &sound_bank_idx, &starting_mode);
 
     // Read sound bank configuration
     g_hw.PrintLine("Read sound bank configuration...");
@@ -750,12 +792,6 @@ int main(void)
     toggle_right_led();
     load_notes_wav_files_in_ram(sound_bank_idx);
 
-    // Initialize UART
-    g_hw.PrintLine("Initializing UART...");
-    toggle_right_led();
-    initialize_uart(&uart);
-    flush_uart(&uart);
-
 	// Prepare and start the audio call back
     g_hw.PrintLine("Preparing and starting audio call back...");
     toggle_right_led();
@@ -763,11 +799,16 @@ int main(void)
 	g_hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
 	g_hw.StartAudio(AudioCallback);
 
-    // Demo mode-> Play some notes of a midi file 
-    if (demo_mode == true)
+    // Play a midi file in demo mode
+    if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO)
     {
-        g_hw.PrintLine("Play midi file...");
+        g_hw.PrintLine("Play some notes from a midi file...");
         play_one_midi_file(0, 1, 57);
+    }
+    else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO)
+    {
+        g_hw.PrintLine("Play a midi file...");
+        play_one_midi_file(0, 1, 0xFFFFFFFF);
     }
 
     // Play the sound "Piano ready".
@@ -776,8 +817,20 @@ int main(void)
     play_special_sound(SOUND_READY_IDX);
 
     // Play notes received from arduino.
-    g_hw.PrintLine("Playing notes received from arduino...");
-    toggle_right_led();
-    play_notes_received_from_arduino(&uart);
+    while(true)
+    {
+        if (s_initialize_uart == true)
+        {
+            g_hw.PrintLine("Initializing UART...");
+            toggle_right_led();
+            initialize_uart(&uart);
+            flush_uart(&uart);
+            s_initialize_uart = false;
+        }   
+
+        g_hw.PrintLine("Waiting for messages from arduino...");
+        toggle_right_led();
+        play_notes_received_from_arduino(&uart);
+    }
 
 } // int main(void)
