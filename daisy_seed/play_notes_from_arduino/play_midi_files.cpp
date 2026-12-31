@@ -187,7 +187,7 @@ void midi_decode_var_length_param(uint8_t* data, uint32_t* value, uint8_t* len)
 /* Parse the MIDI file from RAM and play the notes. 
 Play the number of tracks and notes desired.
 */
-void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_play)
+void play_midi_file_from_ram(uint16_t first_track_idx, uint16_t last_track_idx, uint32_t first_note_idx, uint32_t last_note_idx)
 {
     uint32_t tempo = 500; //[millisec / quarter_note]
     uint8_t shift_notes = 24;
@@ -217,6 +217,7 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
     uint32_t note_counter;
     uint16_t track_counter;
     bool stop_playing;
+    bool start_playing;
 
     // Header
     g_hw.PrintLine("** HEADER **");
@@ -243,10 +244,11 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
 
     // Parsing of tracks.
     stop_playing = false;
+    start_playing = false;
     track_counter = 0;
     while(!stop_playing)
     {
-        if (track_counter > nb_tracks_to_play)
+        if (track_counter > last_track_idx + 1)
         {
             stop_playing = true;
         }
@@ -269,9 +271,14 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
         note_counter = 0;
         while(!stop_playing)
         {
-            if (note_counter >= nb_notes_to_play)
+            if (note_counter > last_note_idx)
             {
                 stop_playing = true;
+            }
+
+            if ((track_counter >= first_track_idx) && (note_counter >= first_note_idx))
+            {
+                start_playing = true;
             }
 
             // v_time
@@ -280,8 +287,11 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
             idx += len;
             
             time_ms = (tempo * value) / ((uint32_t)time_unit);
-            System::Delay(time_ms);
             g_hw.PrintLine("time_ms=%d", time_ms);
+            if (start_playing)
+            {
+                System::Delay(time_ms);
+            }
 
             if (s_midi_file_data[idx] == 0xFF)
             {
@@ -380,6 +390,7 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
                 } // if (nb_data_bytes >= 2)
                 
                 g_hw.PrintLine("Command=%s, data_byte_1=%d, data_byte_2=%d, channel_nb=%d", command_str, data_byte_1, data_byte_2, channel_nb);
+                g_hw.PrintLine("track_counter=%d note_counter=%d", track_counter, note_counter);
 
                 if (status_msb == 0x90)
                 {
@@ -404,15 +415,18 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
                     velocity = data_byte_2;
                     
                     note_counter++;
-                    if (velocity != 0)
+                    if (start_playing)
                     {
-                        // We consider that velocity = 80 corresponds to max amplification (= 1.0).
-                        start_playing_a_note(key_idx, velocity / 80.0);
-                    }
-                    else
-                    {
-                        stop_playing_a_note(key_idx);
-                    }
+                        if (velocity != 0)
+                        {
+                            // We consider that velocity = 80 corresponds to max amplification (= 1.0).
+                            start_playing_a_note(key_idx, velocity / 80.0);
+                        }
+                        else
+                        {
+                            stop_playing_a_note(key_idx);
+                        }
+                    } // if (start_playing)
                 }
             
             } // if (s_midi_file_data[idx] == 0xFF)
@@ -432,8 +446,8 @@ void play_midi_file_from_ram(uint16_t nb_tracks_to_play, uint32_t nb_notes_to_pl
 /* Play one midi file at the given index in the list. 
    Play the number of tracks and notes desired.
 */
-void play_one_midi_file(uint8_t file_idx, uint16_t nb_tracks_to_play, 
-                        uint32_t nb_notes_to_play)
+void play_one_midi_file(uint8_t file_idx, uint16_t first_track_idx, uint16_t last_track_idx, 
+                        uint32_t first_note_idx, uint32_t last_note_idx)
 {
     // Build a list of midi file name to play.
     g_hw.PrintLine("Building the list of MIDI files...");
@@ -445,7 +459,7 @@ void play_one_midi_file(uint8_t file_idx, uint16_t nb_tracks_to_play,
     load_midi_file_in_ram(file_idx);
 
     g_hw.PrintLine("Play a MIDI file...");
-    play_midi_file_from_ram(nb_tracks_to_play, nb_notes_to_play);
+    play_midi_file_from_ram(first_track_idx, last_track_idx, first_note_idx, last_note_idx);
 }
 
 /* Play all the midi files */
@@ -463,6 +477,6 @@ void play_all_midi_files(void)
         load_midi_file_in_ram(file_idx);
 
         g_hw.PrintLine("Play a MIDI file...");
-        play_midi_file_from_ram(PLAY_ALL_TRACKS, PLAY_ALL_NOTES);
+        play_midi_file_from_ram(0, PLAY_ALL_TRACKS, 0, PLAY_ALL_NOTES);
     }
 }

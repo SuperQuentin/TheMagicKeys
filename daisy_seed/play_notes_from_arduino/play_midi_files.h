@@ -19,7 +19,6 @@
 * Functions
 *************************************************************************************************/
 extern void play_all_midi_files(void);
-extern void play_one_midi_file(uint8_t file_idx, uint16_t nb_tracks_to_play, 
-                               uint32_t nb_notes_to_play);
-
+extern void play_one_midi_file(uint8_t file_idx, uint16_t first_track_idx, uint16_t last_track_idx, 
+                               uint32_t first_note_idx, uint32_t last_note_idx);
 #endif //#ifndef PLAY_MIDI_FILES

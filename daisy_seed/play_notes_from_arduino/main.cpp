@@ -57,7 +57,9 @@ typedef enum
 
 // Starting modes
 typedef enum 
-{ STARTING_MODE_WITHOUT_DEMO, STARTING_MODE_WITH_SHORT_DEMO, STARTING_MODE_WITH_LONG_DEMO
+{ STARTING_MODE_WITHOUT_DEMO, 
+  STARTING_MODE_WITH_SHORT_DEMO_1, STARTING_MODE_WITH_LONG_DEMO_1, 
+  STARTING_MODE_WITH_SHORT_DEMO_2, STARTING_MODE_WITH_LONG_DEMO_2
 } e_starting_mode;
 
 /*************************************************************************************************
@@ -504,7 +506,7 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
 
         // Compute program index and save it on SD card
         g_hw.PrintLine("Programming mode");
-        prog_index = key_index % (s_number_of_sound_banks * 3);
+        prog_index = key_index % (s_number_of_sound_banks * 5);
         g_hw.PrintLine("Program index selected=%d", prog_index);
         
         g_hw.PrintLine("Writing program index on SD card...");
@@ -527,16 +529,26 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
         toggle_right_led();
         load_notes_wav_files_in_ram(sound_bank_idx);
 
-        // Play a midi file in demo mode
-        if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO)
+        // Play different midi files
+        if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO_1)
         {
-            g_hw.PrintLine("Play some notes from a midi file...");
-            play_one_midi_file(0, 1, 57);
+            g_hw.PrintLine("Play some notes from midi file 1...");
+            play_one_midi_file(0, 0, 0, 0, 56);
         }
-        else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO)
+        else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO_1)
         {
-            g_hw.PrintLine("Play a midi file...");
-            play_one_midi_file(0, 1, 0xFFFFFFFF);
+            g_hw.PrintLine("Play midi file 1...");
+            play_one_midi_file(0, 0, 0, 0, PLAY_ALL_NOTES);
+        } 
+        else if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO_2)
+        {
+            g_hw.PrintLine("Play some notes from midi file 2...");
+            play_one_midi_file(1, 0, 0, 230, 330);
+        }
+        else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO_2)
+        {
+            g_hw.PrintLine("Play midi file 2...");
+            play_one_midi_file(1, 0, 0, 1, PLAY_ALL_NOTES);
         }
 
         // Play sound "Piano ready"
@@ -704,8 +716,10 @@ void display_sound_data(uint16_t idx)
 /*  Compute sound bank and demo mode
     e.g. For 4 sound banks. 
     Keys 0..3  allow to play 4 sounds without demo. 
-    Keys 4..7  allow to play the same 4 sounds with a short demo.
-    Keys 8..11 allow to play the same 4 sounds with a long demo.
+    Keys 4..7  allow to play the same 4 sounds with short demo 1.
+    Keys 8..11 allow to play the same 4 sounds with long demo 1.
+    Keys 12..15  allow to play the same 4 sounds with short demo 2.
+    Keys 16..19 allow to play the same 4 sounds with long demo 2.
 */
 void compute_bank_idx_and_starting_mode(uint8_t prog_idx, uint8_t *p_sound_bank_idx, 
                                         e_starting_mode* p_starting_mode)
@@ -717,11 +731,19 @@ void compute_bank_idx_and_starting_mode(uint8_t prog_idx, uint8_t *p_sound_bank_
     }
     else if (prog_idx < 2 * s_number_of_sound_banks)
     {
-        *p_starting_mode = STARTING_MODE_WITH_SHORT_DEMO;
+        *p_starting_mode = STARTING_MODE_WITH_SHORT_DEMO_1;
     }
-    else
+    else if (prog_idx < 3 * s_number_of_sound_banks)
     {
-        *p_starting_mode = STARTING_MODE_WITH_LONG_DEMO;
+        *p_starting_mode = STARTING_MODE_WITH_LONG_DEMO_1;
+    }
+    else if (prog_idx < 4 * s_number_of_sound_banks)
+    {
+        *p_starting_mode = STARTING_MODE_WITH_SHORT_DEMO_2;
+    }
+    else if (prog_idx < 5 * s_number_of_sound_banks)
+    {
+        *p_starting_mode = STARTING_MODE_WITH_LONG_DEMO_2;
     }
 }
 
@@ -799,16 +821,26 @@ int main(void)
 	g_hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
 	g_hw.StartAudio(AudioCallback);
 
-    // Play a midi file in demo mode
-    if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO)
+    // Play different midi files
+    if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO_1)
     {
-        g_hw.PrintLine("Play some notes from a midi file...");
-        play_one_midi_file(0, 1, 57);
+        g_hw.PrintLine("Play some notes from midi file 1...");
+        play_one_midi_file(0, 0, 0, 0, 56);
     }
-    else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO)
+    else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO_1)
     {
-        g_hw.PrintLine("Play a midi file...");
-        play_one_midi_file(0, 1, 0xFFFFFFFF);
+        g_hw.PrintLine("Play midi file 1...");
+        play_one_midi_file(0, 0, 0, 0, PLAY_ALL_NOTES);
+    } 
+    else if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO_2)
+    {
+        g_hw.PrintLine("Play some notes from midi file 2...");
+        play_one_midi_file(1, 0, 0, 230, 330);
+    }
+    else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO_2)
+    {
+        g_hw.PrintLine("Play midi file 2...");
+        play_one_midi_file(1, 0, 0, 1, PLAY_ALL_NOTES);
     }
 
     // Play the sound "Piano ready".
