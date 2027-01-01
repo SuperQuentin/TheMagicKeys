@@ -1,0 +1,918 @@
+Folder PATH listing
+Volume serial number is 1025-F6AB
+D:.
+¦   
++---piano_wav
+¦   ¦   current_prog
+¦   ¦   readme.txt
+¦   ¦   number_sound_banks
+¦   ¦   
+¦   +---bank_5
+¦   ¦       config
+¦   ¦       026_KSHarp_A#2_f1.wav
+¦   ¦       027_KSHarp_B2_f2.wav
+¦   ¦       028_KSHarp_C3_f2.wav
+¦   ¦       029_KSHarp_C#3_f2.wav
+¦   ¦       030_KSHarp_D3_f2.wav
+¦   ¦       031_KSHarp_D#3_f1.wav
+¦   ¦       032_KSHarp_E3_f1.wav
+¦   ¦       033_KSHarp_F3_f1.wav
+¦   ¦       034_KSHarp_F#3_f1.wav
+¦   ¦       035_KSHarp_G3_f1.wav
+¦   ¦       036_KSHarp_G#3_f1.wav
+¦   ¦       037_KSHarp_A3_f1.wav
+¦   ¦       038_KSHarp_A#3_f1.wav
+¦   ¦       039_KSHarp_B3_f1.wav
+¦   ¦       040_KSHarp_C4_f1.wav
+¦   ¦       041_KSHarp_C#4_f1.wav
+¦   ¦       042_KSHarp_D4_f1.wav
+¦   ¦       043_KSHarp_D#4_f1.wav
+¦   ¦       044_KSHarp_E4_f1.wav
+¦   ¦       045_KSHarp_F4_f1.wav
+¦   ¦       046_KSHarp_F#4_f1.wav
+¦   ¦       047_KSHarp_G4_f1.wav
+¦   ¦       048_KSHarp_G#4_f1.wav
+¦   ¦       049_KSHarp_A4_f1.wav
+¦   ¦       050_KSHarp_A#4_f1.wav
+¦   ¦       051_KSHarp_B4_f1.wav
+¦   ¦       052_KSHarp_C5_f1.wav
+¦   ¦       053_KSHarp_C#5_f1.wav
+¦   ¦       054_KSHarp_D5_f1.wav
+¦   ¦       055_KSHarp_D#5_f1.wav
+¦   ¦       056_KSHarp_E5_f1.wav
+¦   ¦       057_KSHarp_F5_f1.wav
+¦   ¦       058_KSHarp_F#5_f1.wav
+¦   ¦       059_KSHarp_G5_f1.wav
+¦   ¦       060_KSHarp_G#5_f1.wav
+¦   ¦       061_KSHarp_A5_f1.wav
+¦   ¦       062_KSHarp_A#5_f1.wav
+¦   ¦       063_KSHarp_B5_f1.wav
+¦   ¦       064_KSHarp_C6_f1.wav
+¦   ¦       065_KSHarp_C#6_f1.wav
+¦   ¦       066_KSHarp_D6_f1.wav
+¦   ¦       067_KSHarp_D#6_f1.wav
+¦   ¦       068_KSHarp_E6_f1.wav
+¦   ¦       069_KSHarp_F6_f1.wav
+¦   ¦       070_KSHarp_F#6_f1.wav
+¦   ¦       071_KSHarp_G6_f1.wav
+¦   ¦       072_KSHarp_G#6_f1.wav
+¦   ¦       073_KSHarp_A6_f1.wav
+¦   ¦       074_KSHarp_A#6_f1.wav
+¦   ¦       075_KSHarp_B6_f1.wav
+¦   ¦       076_KSHarp_C7_f1.wav
+¦   ¦       077_KSHarp_C#7_f1.wav
+¦   ¦       078_KSHarp_D7_f1.wav
+¦   ¦       079_KSHarp_D#7_f1.wav
+¦   ¦       080_KSHarp_E7_f1.wav
+¦   ¦       081_KSHarp_F7_f1.wav
+¦   ¦       082_KSHarp_F#7_f1.wav
+¦   ¦       083_KSHarp_G7_f1.wav
+¦   ¦       084_KSHarp_G#7_f1.wav
+¦   ¦       085_KSHarp_A7_f1.wav
+¦   ¦       001_KSHarp_A0_f1.wav
+¦   ¦       002_KSHarp_A#0_f1.wav
+¦   ¦       003_KSHarp_B0_f1.wav
+¦   ¦       004_KSHarp_C1_f1.wav
+¦   ¦       005_KSHarp_C#1_f1.wav
+¦   ¦       006_KSHarp_D1_f1.wav
+¦   ¦       007_KSHarp_D#1_f1.wav
+¦   ¦       008_KSHarp_E1_f1.wav
+¦   ¦       009_KSHarp_F1_f1.wav
+¦   ¦       010_KSHarp_F#1_f1.wav
+¦   ¦       011_KSHarp_G1_f1.wav
+¦   ¦       012_KSHarp_G#1_f1.wav
+¦   ¦       013_KSHarp_A1_f1.wav
+¦   ¦       014_KSHarp_A#1_f1.wav
+¦   ¦       015_KSHarp_B1_f1.wav
+¦   ¦       016_KSHarp_C2_f1.wav
+¦   ¦       017_KSHarp_C#2_f1.wav
+¦   ¦       018_KSHarp_D2_f1.wav
+¦   ¦       019_KSHarp_D#2_f1.wav
+¦   ¦       020_KSHarp_E2_f1.wav
+¦   ¦       021_KSHarp_F2_f1.wav
+¦   ¦       022_KSHarp_F#2_f1.wav
+¦   ¦       023_KSHarp_G2_f1.wav
+¦   ¦       024_KSHarp_G#2_f1.wav
+¦   ¦       025_KSHarp_A2_f1.wav
+¦   ¦       
+¦   +---bank_3
+¦   ¦       001_A0v16.wav
+¦   ¦       002_A#0v16.wav
+¦   ¦       003_B0v16.wav
+¦   ¦       004_C1v16.wav
+¦   ¦       005_C#1v16.wav
+¦   ¦       006_D1v16.wav
+¦   ¦       007_D#1v16.wav
+¦   ¦       008_E1v16.wav
+¦   ¦       009_F1v16.wav
+¦   ¦       010_F#1v16.wav
+¦   ¦       011_G1v16.wav
+¦   ¦       012_G#1v16.wav
+¦   ¦       013_A1v16.wav
+¦   ¦       014_A#1v16.wav
+¦   ¦       015_B1v16.wav
+¦   ¦       016_C2v16.wav
+¦   ¦       017_C#2v16.wav
+¦   ¦       018_D2v16.wav
+¦   ¦       019_D#2v16.wav
+¦   ¦       020_E2v16.wav
+¦   ¦       021_F2v16.wav
+¦   ¦       022_F#2v16.wav
+¦   ¦       023_G2v16.wav
+¦   ¦       024_G#2v16.wav
+¦   ¦       025_A2v16.wav
+¦   ¦       026_A#2v16.wav
+¦   ¦       027_B2v16.wav
+¦   ¦       028_C3v16.wav
+¦   ¦       029_C#3v16.wav
+¦   ¦       030_D3v16.wav
+¦   ¦       031_D#3v16.wav
+¦   ¦       032_E3v16.wav
+¦   ¦       033_F3v16.wav
+¦   ¦       034_F#3v16.wav
+¦   ¦       035_G3v16.wav
+¦   ¦       036_G#3v16.wav
+¦   ¦       037_A3v16.wav
+¦   ¦       038_A#3v16.wav
+¦   ¦       039_B3v16.wav
+¦   ¦       040_C4v16.wav
+¦   ¦       041_C#4v16.wav
+¦   ¦       042_D4v16.wav
+¦   ¦       043_D#4v16.wav
+¦   ¦       044_E4v16.wav
+¦   ¦       045_F4v16.wav
+¦   ¦       046_F#4v16.wav
+¦   ¦       047_G4v16.wav
+¦   ¦       048_G#4v16.wav
+¦   ¦       049_A4v16.wav
+¦   ¦       050_A#4v16.wav
+¦   ¦       051_B4v16.wav
+¦   ¦       052_C5v16.wav
+¦   ¦       053_C#5v16.wav
+¦   ¦       054_D5v16.wav
+¦   ¦       055_D#5v16.wav
+¦   ¦       056_E5v16.wav
+¦   ¦       057_F5v16.wav
+¦   ¦       058_F#5v16.wav
+¦   ¦       059_G5v16.wav
+¦   ¦       060_G#5v16.wav
+¦   ¦       061_A5v16.wav
+¦   ¦       062_A#5v16.wav
+¦   ¦       063_B5v16.wav
+¦   ¦       064_C6v16.wav
+¦   ¦       065_C#6v16.wav
+¦   ¦       066_D6v16.wav
+¦   ¦       067_D#6v16.wav
+¦   ¦       068_E6v16.wav
+¦   ¦       069_F6v16.wav
+¦   ¦       070_F#6v16.wav
+¦   ¦       071_G6v16.wav
+¦   ¦       072_G#6v16.wav
+¦   ¦       073_A6v16.wav
+¦   ¦       074_A#6v16.wav
+¦   ¦       075_B6v16.wav
+¦   ¦       076_C7v16.wav
+¦   ¦       077_C#7v16.wav
+¦   ¦       078_D7v16.wav
+¦   ¦       079_D#7v16.wav
+¦   ¦       080_E7v16.wav
+¦   ¦       081_F7v16.wav
+¦   ¦       082_F#7v16.wav
+¦   ¦       083_G7v16.wav
+¦   ¦       084_G#7v16.wav
+¦   ¦       085_A7v16.wav
+¦   ¦       config
+¦   ¦       
+¦   +---bank_4
+¦   ¦       001_ZuckermannKitHarpsi_Normal_Sus_A0_rr1.wav
+¦   ¦       002_ZuckermannKitHarpsi_Normal_Sus_A#0_rr1.wav
+¦   ¦       003_ZuckermannKitHarpsi_Normal_Sus_B0_rr1.wav
+¦   ¦       004_ZuckermannKitHarpsi_Normal_Sus_C1_rr1.wav
+¦   ¦       005_ZuckermannKitHarpsi_Normal_Sus_C#1_rr1.wav
+¦   ¦       006_ZuckermannKitHarpsi_Normal_Sus_D1_rr1.wav
+¦   ¦       007_ZuckermannKitHarpsi_Normal_Sus_D#1_rr1.wav
+¦   ¦       008_ZuckermannKitHarpsi_Normal_Sus_E1_rr1.wav
+¦   ¦       009_ZuckermannKitHarpsi_Normal_Sus_F1_rr1.wav
+¦   ¦       010_ZuckermannKitHarpsi_Normal_Sus_F#1_rr1.wav
+¦   ¦       011_ZuckermannKitHarpsi_Normal_Sus_G1_rr1.wav
+¦   ¦       012_ZuckermannKitHarpsi_Normal_Sus_G#1_rr1.wav
+¦   ¦       013_ZuckermannKitHarpsi_Normal_Sus_A1_rr1.wav
+¦   ¦       014_ZuckermannKitHarpsi_Normal_Sus_A#1_rr1.wav
+¦   ¦       015_ZuckermannKitHarpsi_Normal_Sus_B1_rr1.wav
+¦   ¦       016_ZuckermannKitHarpsi_Normal_Sus_C2_rr1.wav
+¦   ¦       017_ZuckermannKitHarpsi_Normal_Sus_C#2_rr1.wav
+¦   ¦       018_ZuckermannKitHarpsi_Normal_Sus_D2_rr1.wav
+¦   ¦       019_ZuckermannKitHarpsi_Normal_Sus_D#2_rr1.wav
+¦   ¦       020_ZuckermannKitHarpsi_Normal_Sus_E2_rr1.wav
+¦   ¦       021_ZuckermannKitHarpsi_Normal_Sus_F2_rr1.wav
+¦   ¦       022_ZuckermannKitHarpsi_Normal_Sus_F#2_rr1.wav
+¦   ¦       023_ZuckermannKitHarpsi_Normal_Sus_G2_rr1.wav
+¦   ¦       024_ZuckermannKitHarpsi_Normal_Sus_G#2_rr1.wav
+¦   ¦       025_ZuckermannKitHarpsi_Normal_Sus_A2_rr1.wav
+¦   ¦       026_ZuckermannKitHarpsi_Normal_Sus_A#2_rr1.wav
+¦   ¦       027_ZuckermannKitHarpsi_Normal_Sus_B2_rr1.wav
+¦   ¦       028_ZuckermannKitHarpsi_Normal_Sus_C3_rr1.wav
+¦   ¦       029_ZuckermannKitHarpsi_Normal_Sus_C#3_rr1.wav
+¦   ¦       030_ZuckermannKitHarpsi_Normal_Sus_D3_rr1.wav
+¦   ¦       031_ZuckermannKitHarpsi_Normal_Sus_D#3_rr1.wav
+¦   ¦       032_ZuckermannKitHarpsi_Normal_Sus_E3_rr1.wav
+¦   ¦       033_ZuckermannKitHarpsi_Normal_Sus_F3_rr1.wav
+¦   ¦       034_ZuckermannKitHarpsi_Normal_Sus_F#3_rr1.wav
+¦   ¦       035_ZuckermannKitHarpsi_Normal_Sus_G3_rr1.wav
+¦   ¦       036_ZuckermannKitHarpsi_Normal_Sus_G#3_rr1.wav
+¦   ¦       037_ZuckermannKitHarpsi_Normal_Sus_A3_rr1.wav
+¦   ¦       038_ZuckermannKitHarpsi_Normal_Sus_A#3_rr1.wav
+¦   ¦       039_ZuckermannKitHarpsi_Normal_Sus_B3_rr1.wav
+¦   ¦       040_ZuckermannKitHarpsi_Normal_Sus_C4_rr1.wav
+¦   ¦       041_ZuckermannKitHarpsi_Normal_Sus_C#4_rr1.wav
+¦   ¦       042_ZuckermannKitHarpsi_Normal_Sus_D4_rr1.wav
+¦   ¦       043_ZuckermannKitHarpsi_Normal_Sus_D#4_rr1.wav
+¦   ¦       044_ZuckermannKitHarpsi_Normal_Sus_E4_rr1.wav
+¦   ¦       045_ZuckermannKitHarpsi_Normal_Sus_F4_rr1.wav
+¦   ¦       046_ZuckermannKitHarpsi_Normal_Sus_F#4_rr1.wav
+¦   ¦       047_ZuckermannKitHarpsi_Normal_Sus_G4_rr1.wav
+¦   ¦       048_ZuckermannKitHarpsi_Normal_Sus_G#4_rr1.wav
+¦   ¦       049_ZuckermannKitHarpsi_Normal_Sus_A4_rr1.wav
+¦   ¦       050_ZuckermannKitHarpsi_Normal_Sus_A#4_rr1.wav
+¦   ¦       051_ZuckermannKitHarpsi_Normal_Sus_B4_rr1.wav
+¦   ¦       052_ZuckermannKitHarpsi_Normal_Sus_C5_rr1.wav
+¦   ¦       053_ZuckermannKitHarpsi_Normal_Sus_C#5_rr1.wav
+¦   ¦       054_ZuckermannKitHarpsi_Normal_Sus_D5_rr1.wav
+¦   ¦       055_ZuckermannKitHarpsi_Normal_Sus_D#5_rr1.wav
+¦   ¦       056_ZuckermannKitHarpsi_Normal_Sus_E5_rr1.wav
+¦   ¦       057_ZuckermannKitHarpsi_Normal_Sus_F5_rr1.wav
+¦   ¦       058_ZuckermannKitHarpsi_Normal_Sus_F#5_rr1.wav
+¦   ¦       059_ZuckermannKitHarpsi_Normal_Sus_G5_rr1.wav
+¦   ¦       060_ZuckermannKitHarpsi_Normal_Sus_G#5_rr1.wav
+¦   ¦       061_ZuckermannKitHarpsi_Normal_Sus_A5_rr1.wav
+¦   ¦       062_ZuckermannKitHarpsi_Normal_Sus_A#5_rr1.wav
+¦   ¦       063_ZuckermannKitHarpsi_Normal_Sus_B5_rr1.wav
+¦   ¦       064_ZuckermannKitHarpsi_Normal_Sus_C6_rr1.wav
+¦   ¦       065_ZuckermannKitHarpsi_Normal_Sus_C#6_rr1.wav
+¦   ¦       066_ZuckermannKitHarpsi_Normal_Sus_D6_rr1.wav
+¦   ¦       067_ZuckermannKitHarpsi_Normal_Sus_D#6_rr1.wav
+¦   ¦       068_ZuckermannKitHarpsi_Normal_Sus_E6_rr1.wav
+¦   ¦       069_ZuckermannKitHarpsi_Normal_Sus_F6_rr1.wav
+¦   ¦       070_ZuckermannKitHarpsi_Normal_Sus_F#6_rr1.wav
+¦   ¦       071_ZuckermannKitHarpsi_Normal_Sus_G6_rr1.wav
+¦   ¦       072_ZuckermannKitHarpsi_Normal_Sus_G#6_rr1.wav
+¦   ¦       073_ZuckermannKitHarpsi_Normal_Sus_A6_rr1.wav
+¦   ¦       074_ZuckermannKitHarpsi_Normal_Sus_A#6_rr1.wav
+¦   ¦       075_ZuckermannKitHarpsi_Normal_Sus_B6_rr1.wav
+¦   ¦       076_ZuckermannKitHarpsi_Normal_Sus_C7_rr1.wav
+¦   ¦       077_ZuckermannKitHarpsi_Normal_Sus_C#7_rr1.wav
+¦   ¦       078_ZuckermannKitHarpsi_Normal_Sus_D7_rr1.wav
+¦   ¦       079_ZuckermannKitHarpsi_Normal_Sus_D#7_rr1.wav
+¦   ¦       080_ZuckermannKitHarpsi_Normal_Sus_E7_rr1.wav
+¦   ¦       081_ZuckermannKitHarpsi_Normal_Sus_F7_rr1.wav
+¦   ¦       082_ZuckermannKitHarpsi_Normal_Sus_F#7_rr1.wav
+¦   ¦       083_ZuckermannKitHarpsi_Normal_Sus_G7_rr1.wav
+¦   ¦       084_ZuckermannKitHarpsi_Normal_Sus_G#7_rr1.wav
+¦   ¦       085_ZuckermannKitHarpsi_Normal_Sus_A7_rr1.wav
+¦   ¦       config
+¦   ¦       
+¦   +---bank_1
+¦   ¦       012_448591_tedagame_g1.wav
+¦   ¦       013_448578_tedagame_a1.wav
+¦   ¦       014_448572_tedagame_a1.wav
+¦   ¦       015_448564_tedagame_b1.wav
+¦   ¦       016_448547_tedagame_c2.wav
+¦   ¦       017_448541_tedagame_c2.wav
+¦   ¦       018_448607_tedagame_d2.wav
+¦   ¦       019_448600_tedagame_d2.wav
+¦   ¦       020_448615_tedagame_e2.wav
+¦   ¦       021_448588_tedagame_f2.wav
+¦   ¦       022_448587_tedagame_f2.wav
+¦   ¦       023_448558_tedagame_g2.wav
+¦   ¦       024_448590_tedagame_g2.wav
+¦   ¦       025_448563_tedagame_a2.wav
+¦   ¦       026_448571_tedagame_a2.wav
+¦   ¦       027_448569_tedagame_b2.wav
+¦   ¦       028_448546_tedagame_c3.wav
+¦   ¦       029_448538_tedagame_c3.wav
+¦   ¦       030_448608_tedagame_d3.wav
+¦   ¦       031_448601_tedagame_d3.wav
+¦   ¦       032_448614_tedagame_e3.wav
+¦   ¦       033_448589_tedagame_f3.wav
+¦   ¦       034_448584_tedagame_f3.wav
+¦   ¦       035_448559_tedagame_g3.wav
+¦   ¦       036_448593_tedagame_g3.wav
+¦   ¦       037_448562_tedagame_a3.wav
+¦   ¦       038_448570_tedagame_a3.wav
+¦   ¦       039_448568_tedagame_b3.wav
+¦   ¦       040_448549_tedagame_c4.wav
+¦   ¦       041_448539_tedagame_c4.wav
+¦   ¦       042_448609_tedagame_d4.wav
+¦   ¦       043_448602_tedagame_d4.wav
+¦   ¦       044_448613_tedagame_e4.wav
+¦   ¦       045_448595_tedagame_f4.wav
+¦   ¦       046_448585_tedagame_f4.wav
+¦   ¦       047_448552_tedagame_g4.wav
+¦   ¦       048_448592_tedagame_g4.wav
+¦   ¦       049_448561_tedagame_a4.wav
+¦   ¦       050_448577_tedagame_a4.wav
+¦   ¦       051_448536_tedagame_b4.wav
+¦   ¦       052_448548_tedagame_c5.wav
+¦   ¦       053_448532_tedagame_c5.wav
+¦   ¦       054_448619_tedagame_d5.wav
+¦   ¦       055_448603_tedagame_d5.wav
+¦   ¦       056_448612_tedagame_e5.wav
+¦   ¦       057_448594_tedagame_f5.wav
+¦   ¦       058_448582_tedagame_f5.wav
+¦   ¦       059_448553_tedagame_g5.wav
+¦   ¦       060_448599_tedagame_g5.wav
+¦   ¦       061_448560_tedagame_a5.wav
+¦   ¦       062_448576_tedagame_a5.wav
+¦   ¦       063_448537_tedagame_b5.wav
+¦   ¦       064_448551_tedagame_c6.wav
+¦   ¦       065_448533_tedagame_c6.wav
+¦   ¦       066_448618_tedagame_d6.wav
+¦   ¦       067_448604_tedagame_d6.wav
+¦   ¦       068_448611_tedagame_e6.wav
+¦   ¦       069_448597_tedagame_f6.wav
+¦   ¦       070_448583_tedagame_f6.wav
+¦   ¦       071_448554_tedagame_g6.wav
+¦   ¦       072_448598_tedagame_g6.wav
+¦   ¦       073_448567_tedagame_a6.wav
+¦   ¦       074_448575_tedagame_a6.wav
+¦   ¦       075_448534_tedagame_b6.wav
+¦   ¦       076_448550_tedagame_c7.wav
+¦   ¦       077_448545_tedagame_c7.wav
+¦   ¦       078_448617_tedagame_d7.wav
+¦   ¦       079_448605_tedagame_d7.wav
+¦   ¦       080_448610_tedagame_e7.wav
+¦   ¦       081_448596_tedagame_f7.wav
+¦   ¦       082_448580_tedagame_f7.wav
+¦   ¦       083_448555_tedagame_g7.wav
+¦   ¦       084_448556_tedagame_g7.wav
+¦   ¦       085_448566_tedagame_a7.wav
+¦   ¦       001_448579_tedagame_a0.wav
+¦   ¦       002_448573_tedagame_a0.wav
+¦   ¦       003_448565_tedagame_b0.wav
+¦   ¦       004_448544_tedagame_c1.wav
+¦   ¦       005_448540_tedagame_c1.wav
+¦   ¦       006_448606_tedagame_d1.wav
+¦   ¦       007_448542_tedagame_d1.wav
+¦   ¦       008_448616_tedagame_e1.wav
+¦   ¦       009_448581_tedagame_f1.wav
+¦   ¦       010_448586_tedagame_f1.wav
+¦   ¦       011_448557_tedagame_g1.wav
+¦   ¦       config
+¦   ¦       
+¦   +---bank_2
+¦   ¦       001_JHPiano_Sus_Close_A0_vl4_rr1.wav
+¦   ¦       002_JHPiano_Sus_Close_A#0_vl4_rr1.wav
+¦   ¦       003_JHPiano_Sus_Close_B0_vl4_rr1.wav
+¦   ¦       004_JHPiano_Sus_Close_C1_vl4_rr1.wav
+¦   ¦       005_JHPiano_Sus_Close_C#1_vl4_rr1.wav
+¦   ¦       006_JHPiano_Sus_Close_D1_vl4_rr1.wav
+¦   ¦       007_JHPiano_Sus_Close_D#1_vl4_rr1.wav
+¦   ¦       008_JHPiano_Sus_Close_E1_vl4_rr1.wav
+¦   ¦       009_JHPiano_Sus_Close_F1_vl4_rr1.wav
+¦   ¦       010_JHPiano_Sus_Close_F#1_vl4_rr1.wav
+¦   ¦       011_JHPiano_Sus_Close_G1_vl4_rr1.wav
+¦   ¦       012_JHPiano_Sus_Close_G#1_vl4_rr1.wav
+¦   ¦       013_JHPiano_Sus_Close_A1_vl4_rr1.wav
+¦   ¦       014_JHPiano_Sus_Close_A#1_vl4_rr1.wav
+¦   ¦       015_JHPiano_Sus_Close_B1_vl4_rr1.wav
+¦   ¦       016_JHPiano_Sus_Close_C2_vl4_rr1.wav
+¦   ¦       017_JHPiano_Sus_Close_C#2_vl4_rr1.wav
+¦   ¦       018_JHPiano_Sus_Close_D2_vl4_rr1.wav
+¦   ¦       019_JHPiano_Sus_Close_D#2_vl4_rr1.wav
+¦   ¦       020_JHPiano_Sus_Close_E2_vl4_rr1.wav
+¦   ¦       021_JHPiano_Sus_Close_F2_vl4_rr1.wav
+¦   ¦       022_JHPiano_Sus_Close_F#2_vl4_rr1.wav
+¦   ¦       023_JHPiano_Sus_Close_G2_vl4_rr1.wav
+¦   ¦       024_JHPiano_Sus_Close_G#2_vl4_rr1.wav
+¦   ¦       025_JHPiano_Sus_Close_A2_vl4_rr1.wav
+¦   ¦       026_JHPiano_Sus_Close_A#2_vl4_rr1.wav
+¦   ¦       027_JHPiano_Sus_Close_B2_vl4_rr1.wav
+¦   ¦       028_JHPiano_Sus_Close_C3_vl4_rr1.wav
+¦   ¦       029_JHPiano_Sus_Close_C#3_vl4_rr1.wav
+¦   ¦       030_JHPiano_Sus_Close_D3_vl4_rr1.wav
+¦   ¦       031_JHPiano_Sus_Close_D#3_vl4_rr1.wav
+¦   ¦       032_JHPiano_Sus_Close_E3_vl4_rr1.wav
+¦   ¦       033_JHPiano_Sus_Close_F3_vl4_rr1.wav
+¦   ¦       034_JHPiano_Sus_Close_F#3_vl4_rr1.wav
+¦   ¦       035_JHPiano_Sus_Close_G3_vl4_rr1.wav
+¦   ¦       036_JHPiano_Sus_Close_G#3_vl4_rr1.wav
+¦   ¦       037_JHPiano_Sus_Close_A3_vl4_rr1.wav
+¦   ¦       038_JHPiano_Sus_Close_A#3_vl4_rr1.wav
+¦   ¦       039_JHPiano_Sus_Close_B3_vl4_rr1.wav
+¦   ¦       040_JHPiano_Sus_Close_C4_vl4_rr1.wav
+¦   ¦       041_JHPiano_Sus_Close_C#4_vl4_rr1.wav
+¦   ¦       042_JHPiano_Sus_Close_D4_vl4_rr1.wav
+¦   ¦       043_JHPiano_Sus_Close_D#4_vl4_rr1.wav
+¦   ¦       044_JHPiano_Sus_Close_E4_vl4_rr1.wav
+¦   ¦       045_JHPiano_Sus_Close_F4_vl4_rr1.wav
+¦   ¦       046_JHPiano_Sus_Close_F#4_vl4_rr1.wav
+¦   ¦       047_JHPiano_Sus_Close_G4_vl4_rr1.wav
+¦   ¦       048_JHPiano_Sus_Close_G#4_vl4_rr1.wav
+¦   ¦       049_JHPiano_Sus_Close_A4_vl4_rr1.wav
+¦   ¦       050_JHPiano_Sus_Close_A#4_vl4_rr1.wav
+¦   ¦       051_JHPiano_Sus_Close_B4_vl4_rr1.wav
+¦   ¦       052_JHPiano_Sus_Close_C5_vl4_rr1.wav
+¦   ¦       053_JHPiano_Sus_Close_C#5_vl4_rr1.wav
+¦   ¦       054_JHPiano_Sus_Close_D5_vl4_rr1.wav
+¦   ¦       055_JHPiano_Sus_Close_D#5_vl4_rr1.wav
+¦   ¦       056_JHPiano_Sus_Close_E5_vl4_rr1.wav
+¦   ¦       057_JHPiano_Sus_Close_F5_vl4_rr1.wav
+¦   ¦       058_JHPiano_Sus_Close_F#5_vl4_rr1.wav
+¦   ¦       059_JHPiano_Sus_Close_G5_vl4_rr1.wav
+¦   ¦       060_JHPiano_Sus_Close_G#5_vl4_rr1.wav
+¦   ¦       061_JHPiano_Sus_Close_A5_vl4_rr1.wav
+¦   ¦       062_JHPiano_Sus_Close_A#5_vl4_rr1.wav
+¦   ¦       063_JHPiano_Sus_Close_B5_vl4_rr1.wav
+¦   ¦       064_JHPiano_Sus_Close_C6_vl4_rr1.wav
+¦   ¦       065_JHPiano_Sus_Close_C#6_vl4_rr1.wav
+¦   ¦       066_JHPiano_Sus_Close_D6_vl4_rr1.wav
+¦   ¦       067_JHPiano_Sus_Close_D#6_vl4_rr1.wav
+¦   ¦       068_JHPiano_Sus_Close_E6_vl4_rr1.wav
+¦   ¦       069_JHPiano_Sus_Close_F6_vl4_rr1.wav
+¦   ¦       070_JHPiano_Sus_Close_F#6_vl4_rr1.wav
+¦   ¦       071_JHPiano_Sus_Close_G6_vl4_rr1.wav
+¦   ¦       072_JHPiano_Sus_Close_G#6_vl4_rr1.wav
+¦   ¦       073_JHPiano_Sus_Close_A6_vl4_rr1.wav
+¦   ¦       074_JHPiano_Sus_Close_A#6_vl4_rr1.wav
+¦   ¦       075_JHPiano_Sus_Close_B6_vl4_rr1.wav
+¦   ¦       076_JHPiano_Sus_Close_C7_vl4_rr1.wav
+¦   ¦       077_JHPiano_Sus_Close_C#7_vl4_rr1.wav
+¦   ¦       078_JHPiano_Sus_Close_D7_vl4_rr1.wav
+¦   ¦       079_JHPiano_Sus_Close_D#7_vl4_rr1.wav
+¦   ¦       080_JHPiano_Sus_Close_E7_vl4_rr1.wav
+¦   ¦       081_JHPiano_Sus_Close_F7_vl4_rr1.wav
+¦   ¦       082_JHPiano_Sus_Close_F#7_vl4_rr1.wav
+¦   ¦       083_JHPiano_Sus_Close_G7_vl4_rr1.wav
+¦   ¦       084_JHPiano_Sus_Close_G#7_vl4_rr1.wav
+¦   ¦       085_JHPiano_Sus_Close_A7_vl4_rr1.wav
+¦   ¦       config
+¦   ¦       
+¦   +---bank_0
+¦   ¦       001_Player_vl2_rr1_A0.wav
+¦   ¦       002_Player_vl2_rr1_A#0.wav
+¦   ¦       003_Player_vl2_rr1_B0.wav
+¦   ¦       004_Player_vl2_rr1_C1.wav
+¦   ¦       005_Player_vl2_rr1_C#1.wav
+¦   ¦       006_Player_vl2_rr1_D1.wav
+¦   ¦       007_Player_vl2_rr1_D#1.wav
+¦   ¦       008_Player_vl2_rr1_E1.wav
+¦   ¦       009_Player_vl2_rr1_F1.wav
+¦   ¦       010_Player_vl2_rr1_F#1.wav
+¦   ¦       011_Player_vl2_rr1_G1.wav
+¦   ¦       012_Player_vl2_rr1_G#1.wav
+¦   ¦       013_Player_vl2_rr1_A1.wav
+¦   ¦       014_Player_vl2_rr1_A#1.wav
+¦   ¦       015_Player_vl2_rr1_B1.wav
+¦   ¦       016_Player_vl2_rr1_C2.wav
+¦   ¦       017_Player_vl2_rr1_C#2.wav
+¦   ¦       018_Player_vl2_rr1_D2.wav
+¦   ¦       019_Player_vl2_rr1_D#2.wav
+¦   ¦       020_Player_vl2_rr1_E2.wav
+¦   ¦       021_Player_vl2_rr1_F2.wav
+¦   ¦       022_Player_vl2_rr1_F#2.wav
+¦   ¦       023_Player_vl2_rr1_G2.wav
+¦   ¦       024_Player_vl2_rr1_G#2.wav
+¦   ¦       025_Player_vl2_rr1_A2.wav
+¦   ¦       026_Player_vl2_rr1_A#2.wav
+¦   ¦       027_Player_vl2_rr1_B2.wav
+¦   ¦       028_Player_vl2_rr1_C3.wav
+¦   ¦       029_Player_vl2_rr1_C#3.wav
+¦   ¦       030_Player_vl2_rr1_D3.wav
+¦   ¦       031_Player_vl2_rr1_D#3.wav
+¦   ¦       032_Player_vl2_rr1_E3.wav
+¦   ¦       033_Player_vl2_rr1_F3.wav
+¦   ¦       034_Player_vl2_rr1_F#3.wav
+¦   ¦       035_Player_vl2_rr1_G3.wav
+¦   ¦       036_Player_vl2_rr1_G#3.wav
+¦   ¦       037_Player_vl2_rr1_A3.wav
+¦   ¦       038_Player_vl2_rr1_A#3.wav
+¦   ¦       039_Player_vl2_rr1_B3.wav
+¦   ¦       040_Player_vl2_rr1_C4.wav
+¦   ¦       041_Player_vl2_rr1_C#4.wav
+¦   ¦       042_Player_vl2_rr1_D4.wav
+¦   ¦       043_Player_vl2_rr1_D#4.wav
+¦   ¦       044_Player_vl2_rr1_E4.wav
+¦   ¦       045_Player_vl2_rr1_F4.wav
+¦   ¦       046_Player_vl2_rr1_F#4.wav
+¦   ¦       047_Player_vl2_rr1_G4.wav
+¦   ¦       048_Player_vl2_rr1_G#4.wav
+¦   ¦       049_Player_vl2_rr1_A4.wav
+¦   ¦       050_Player_vl2_rr1_A#4.wav
+¦   ¦       051_Player_vl2_rr1_B4.wav
+¦   ¦       052_Player_vl2_rr1_C5.wav
+¦   ¦       053_Player_vl2_rr1_C#5.wav
+¦   ¦       054_Player_vl2_rr1_D5.wav
+¦   ¦       055_Player_vl2_rr1_D#5.wav
+¦   ¦       056_Player_vl2_rr1_E5.wav
+¦   ¦       057_Player_vl2_rr1_F5.wav
+¦   ¦       058_Player_vl2_rr1_F#5.wav
+¦   ¦       059_Player_vl2_rr1_G5.wav
+¦   ¦       060_Player_vl2_rr1_G#5.wav
+¦   ¦       061_Player_vl2_rr1_A5.wav
+¦   ¦       062_Player_vl2_rr1_A#5.wav
+¦   ¦       063_Player_vl2_rr1_B5.wav
+¦   ¦       064_Player_vl2_rr1_C6.wav
+¦   ¦       065_Player_vl2_rr1_C#6.wav
+¦   ¦       066_Player_vl2_rr1_D6.wav
+¦   ¦       067_Player_vl2_rr1_D#6.wav
+¦   ¦       068_Player_vl2_rr1_E6.wav
+¦   ¦       069_Player_vl2_rr1_F6.wav
+¦   ¦       070_Player_vl2_rr1_F#6.wav
+¦   ¦       071_Player_vl2_rr1_G6.wav
+¦   ¦       072_Player_vl2_rr1_G#6.wav
+¦   ¦       073_Player_vl2_rr1_A6.wav
+¦   ¦       074_Player_vl2_rr1_A#6.wav
+¦   ¦       075_Player_vl2_rr1_B6.wav
+¦   ¦       076_Player_vl2_rr1_C7.wav
+¦   ¦       077_Player_vl2_rr1_C#7.wav
+¦   ¦       078_Player_vl2_rr1_D7.wav
+¦   ¦       079_Player_vl2_rr1_D#7.wav
+¦   ¦       080_Player_vl2_rr1_E7.wav
+¦   ¦       081_Player_vl2_rr1_F7.wav
+¦   ¦       082_Player_vl2_rr1_F#7.wav
+¦   ¦       083_Player_vl2_rr1_G7.wav
+¦   ¦       084_Player_vl2_rr1_G#7.wav
+¦   ¦       085_Player_vl2_rr1_A7.wav
+¦   ¦       config
+¦   ¦       
+¦   +---special
+¦   ¦       program_charging.wav
+¦   ¦       ready.wav
+¦   ¦       
+¦   +---bank_6
+¦   ¦   ¦   001_Rode_Man3Open_A0.wav
+¦   ¦   ¦   002_Rode_Man3Open_A#0.wav
+¦   ¦   ¦   003_Rode_Man3Open_B0.wav
+¦   ¦   ¦   004_Rode_Man3Open_C1.wav
+¦   ¦   ¦   005_Rode_Man3Open_C#1.wav
+¦   ¦   ¦   006_Rode_Man3Open_D1.wav
+¦   ¦   ¦   007_Rode_Man3Open_D#1.wav
+¦   ¦   ¦   008_Rode_Man3Open_E1.wav
+¦   ¦   ¦   009_Rode_Man3Open_F1.wav
+¦   ¦   ¦   010_Rode_Man3Open_F#1.wav
+¦   ¦   ¦   011_Rode_Man3Open_G1.wav
+¦   ¦   ¦   012_Rode_Man3Open_G#1.wav
+¦   ¦   ¦   013_Rode_Man3Open_A1.wav
+¦   ¦   ¦   014_Rode_Man3Open_A#1.wav
+¦   ¦   ¦   015_Rode_Man3Open_B1.wav
+¦   ¦   ¦   016_Rode_Man3Open_C2.wav
+¦   ¦   ¦   017_Rode_Man3Open_C#2.wav
+¦   ¦   ¦   018_Rode_Man3Open_D2.wav
+¦   ¦   ¦   019_Rode_Man3Open_D#2.wav
+¦   ¦   ¦   020_Rode_Man3Open_E2.wav
+¦   ¦   ¦   021_Rode_Man3Open_F2.wav
+¦   ¦   ¦   022_Rode_Man3Open_F#2.wav
+¦   ¦   ¦   023_Rode_Man3Open_G2.wav
+¦   ¦   ¦   024_Rode_Man3Open_G#2.wav
+¦   ¦   ¦   025_Rode_Man3Open_A2.wav
+¦   ¦   ¦   026_Rode_Man3Open_A#2.wav
+¦   ¦   ¦   027_Rode_Man3Open_B2.wav
+¦   ¦   ¦   028_Rode_Man3Open_C3.wav
+¦   ¦   ¦   029_Rode_Man3Open_C#3.wav
+¦   ¦   ¦   030_Rode_Man3Open_D3.wav
+¦   ¦   ¦   031_Rode_Man3Open_D#3.wav
+¦   ¦   ¦   032_Rode_Man3Open_E3.wav
+¦   ¦   ¦   033_Rode_Man3Open_F3.wav
+¦   ¦   ¦   034_Rode_Man3Open_F#3.wav
+¦   ¦   ¦   035_Rode_Man3Open_G3.wav
+¦   ¦   ¦   036_Rode_Man3Open_G#3.wav
+¦   ¦   ¦   037_Rode_Man3Open_A3.wav
+¦   ¦   ¦   038_Rode_Man3Open_A#3.wav
+¦   ¦   ¦   039_Rode_Man3Open_B3.wav
+¦   ¦   ¦   040_Rode_Man3Open_C4.wav
+¦   ¦   ¦   041_Rode_Man3Open_C#4.wav
+¦   ¦   ¦   042_Rode_Man3Open_D4.wav
+¦   ¦   ¦   043_Rode_Man3Open_D#4.wav
+¦   ¦   ¦   044_Rode_Man3Open_E4.wav
+¦   ¦   ¦   045_Rode_Man3Open_F4.wav
+¦   ¦   ¦   046_Rode_Man3Open_F#4.wav
+¦   ¦   ¦   047_Rode_Man3Open_G4.wav
+¦   ¦   ¦   048_Rode_Man3Open_G#4.wav
+¦   ¦   ¦   049_Rode_Man3Open_A4.wav
+¦   ¦   ¦   050_Rode_Man3Open_A#4.wav
+¦   ¦   ¦   051_Rode_Man3Open_B4.wav
+¦   ¦   ¦   052_Rode_Man3Open_C5.wav
+¦   ¦   ¦   053_Rode_Man3Open_C#5.wav
+¦   ¦   ¦   054_Rode_Man3Open_D5.wav
+¦   ¦   ¦   055_Rode_Man3Open_D#5.wav
+¦   ¦   ¦   056_Rode_Man3Open_E5.wav
+¦   ¦   ¦   057_Rode_Man3Open_F5.wav
+¦   ¦   ¦   058_Rode_Man3Open_F#5.wav
+¦   ¦   ¦   059_Rode_Man3Open_G5.wav
+¦   ¦   ¦   060_Rode_Man3Open_G#5.wav
+¦   ¦   ¦   061_Rode_Man3Open_A5.wav
+¦   ¦   ¦   062_Rode_Man3Open_A#5.wav
+¦   ¦   ¦   063_Rode_Man3Open_B5.wav
+¦   ¦   ¦   064_Rode_Man3Open_C6.wav
+¦   ¦   ¦   065_Rode_Man3Open_C#6.wav
+¦   ¦   ¦   066_Rode_Man3Open_D6.wav
+¦   ¦   ¦   067_Rode_Man3Open_D#6.wav
+¦   ¦   ¦   068_Rode_Man3Open_E6.wav
+¦   ¦   ¦   069_Rode_Man3Open_F6.wav
+¦   ¦   ¦   070_Rode_Man3Open_F#6.wav
+¦   ¦   ¦   071_Rode_Man3Open_G6.wav
+¦   ¦   ¦   072_Rode_Man3Open_G#6.wav
+¦   ¦   ¦   073_Rode_Man3Open_A6.wav
+¦   ¦   ¦   074_Rode_Man3Open_A#6.wav
+¦   ¦   ¦   075_Rode_Man3Open_B6.wav
+¦   ¦   ¦   076_Rode_Man3Open_C7.wav
+¦   ¦   ¦   077_Rode_Man3Open_C#7.wav
+¦   ¦   ¦   078_Rode_Man3Open_D7.wav
+¦   ¦   ¦   079_Rode_Man3Open_D#7.wav
+¦   ¦   ¦   080_Rode_Man3Open_E7.wav
+¦   ¦   ¦   081_Rode_Man3Open_F7.wav
+¦   ¦   ¦   082_Rode_Man3Open_F#7.wav
+¦   ¦   ¦   083_Rode_Man3Open_G7.wav
+¦   ¦   ¦   084_Rode_Man3Open_G#7.wav
+¦   ¦   ¦   085_Rode_Man3Open_A7.wav
+¦   ¦   ¦   config
+¦   ¦   ¦   
+¦   ¦   +---doc
+¦   ¦           full_mapping.csv
+¦   ¦           partial_mapping.csv
+¦   ¦           run_generation.bat
+¦   ¦           
+¦   +---bank_7
+¦   ¦   ¦   001_RenOrgan_Full_Room_A0_rr1.wav
+¦   ¦   ¦   002_RenOrgan_Full_Room_A#0_rr1.wav
+¦   ¦   ¦   003_RenOrgan_Full_Room_B0_rr1.wav
+¦   ¦   ¦   004_RenOrgan_Full_Room_C1_rr1.wav
+¦   ¦   ¦   005_RenOrgan_Full_Room_C#1_rr1.wav
+¦   ¦   ¦   006_RenOrgan_Full_Room_D1_rr1.wav
+¦   ¦   ¦   007_RenOrgan_Full_Room_D#1_rr1.wav
+¦   ¦   ¦   008_RenOrgan_Full_Room_E1_rr1.wav
+¦   ¦   ¦   009_RenOrgan_Full_Room_F1_rr1.wav
+¦   ¦   ¦   010_RenOrgan_Full_Room_F#1_rr1.wav
+¦   ¦   ¦   011_RenOrgan_Full_Room_G1_rr1.wav
+¦   ¦   ¦   012_RenOrgan_Full_Room_G#1_rr1.wav
+¦   ¦   ¦   013_RenOrgan_Full_Room_A1_rr1.wav
+¦   ¦   ¦   014_RenOrgan_Full_Room_A#1_rr1.wav
+¦   ¦   ¦   015_RenOrgan_Full_Room_B1_rr1.wav
+¦   ¦   ¦   016_RenOrgan_Full_Room_C2_rr1.wav
+¦   ¦   ¦   017_RenOrgan_Full_Room_C#2_rr1.wav
+¦   ¦   ¦   018_RenOrgan_Full_Room_D2_rr1.wav
+¦   ¦   ¦   019_RenOrgan_Full_Room_D#2_rr1.wav
+¦   ¦   ¦   020_RenOrgan_Full_Room_E2_rr1.wav
+¦   ¦   ¦   021_RenOrgan_Full_Room_F2_rr1.wav
+¦   ¦   ¦   022_RenOrgan_Full_Room_F#2_rr1.wav
+¦   ¦   ¦   023_RenOrgan_Full_Room_G2_rr1.wav
+¦   ¦   ¦   024_RenOrgan_Full_Room_G#2_rr1.wav
+¦   ¦   ¦   025_RenOrgan_Full_Room_A2_rr1.wav
+¦   ¦   ¦   026_RenOrgan_Full_Room_A#2_rr1.wav
+¦   ¦   ¦   027_RenOrgan_Full_Room_B2_rr1.wav
+¦   ¦   ¦   028_RenOrgan_Full_Room_C3_rr1.wav
+¦   ¦   ¦   029_RenOrgan_Full_Room_C#3_rr1.wav
+¦   ¦   ¦   030_RenOrgan_Full_Room_D3_rr1.wav
+¦   ¦   ¦   031_RenOrgan_Full_Room_D#3_rr1.wav
+¦   ¦   ¦   032_RenOrgan_Full_Room_E3_rr1.wav
+¦   ¦   ¦   033_RenOrgan_Full_Room_F3_rr1.wav
+¦   ¦   ¦   034_RenOrgan_Full_Room_F#3_rr1.wav
+¦   ¦   ¦   035_RenOrgan_Full_Room_G3_rr1.wav
+¦   ¦   ¦   036_RenOrgan_Full_Room_G#3_rr1.wav
+¦   ¦   ¦   037_RenOrgan_Full_Room_A3_rr1.wav
+¦   ¦   ¦   038_RenOrgan_Full_Room_A#3_rr1.wav
+¦   ¦   ¦   039_RenOrgan_Full_Room_B3_rr1.wav
+¦   ¦   ¦   040_RenOrgan_Full_Room_C4_rr1.wav
+¦   ¦   ¦   041_RenOrgan_Full_Room_C#4_rr1.wav
+¦   ¦   ¦   042_RenOrgan_Full_Room_D4_rr1.wav
+¦   ¦   ¦   043_RenOrgan_Full_Room_D#4_rr1.wav
+¦   ¦   ¦   044_RenOrgan_Full_Room_E4_rr1.wav
+¦   ¦   ¦   045_RenOrgan_Full_Room_F4_rr1.wav
+¦   ¦   ¦   046_RenOrgan_Full_Room_F#4_rr1.wav
+¦   ¦   ¦   047_RenOrgan_Full_Room_G4_rr1.wav
+¦   ¦   ¦   048_RenOrgan_Full_Room_G#4_rr1.wav
+¦   ¦   ¦   049_RenOrgan_Full_Room_A4_rr1.wav
+¦   ¦   ¦   050_RenOrgan_Full_Room_A#4_rr1.wav
+¦   ¦   ¦   051_RenOrgan_Full_Room_B4_rr1.wav
+¦   ¦   ¦   052_RenOrgan_Full_Room_C5_rr1.wav
+¦   ¦   ¦   053_RenOrgan_Full_Room_C#5_rr1.wav
+¦   ¦   ¦   054_RenOrgan_Full_Room_D5_rr1.wav
+¦   ¦   ¦   055_RenOrgan_Full_Room_D#5_rr1.wav
+¦   ¦   ¦   056_RenOrgan_Full_Room_E5_rr1.wav
+¦   ¦   ¦   057_RenOrgan_Full_Room_F5_rr1.wav
+¦   ¦   ¦   058_RenOrgan_Full_Room_F#5_rr1.wav
+¦   ¦   ¦   059_RenOrgan_Full_Room_G5_rr1.wav
+¦   ¦   ¦   060_RenOrgan_Full_Room_G#5_rr1.wav
+¦   ¦   ¦   061_RenOrgan_Full_Room_A5_rr1.wav
+¦   ¦   ¦   062_RenOrgan_Full_Room_A#5_rr1.wav
+¦   ¦   ¦   063_RenOrgan_Full_Room_B5_rr1.wav
+¦   ¦   ¦   064_RenOrgan_Full_Room_C6_rr1.wav
+¦   ¦   ¦   065_RenOrgan_Full_Room_C#6_rr1.wav
+¦   ¦   ¦   066_RenOrgan_Full_Room_D6_rr1.wav
+¦   ¦   ¦   067_RenOrgan_Full_Room_D#6_rr1.wav
+¦   ¦   ¦   068_RenOrgan_Full_Room_E6_rr1.wav
+¦   ¦   ¦   069_RenOrgan_Full_Room_F6_rr1.wav
+¦   ¦   ¦   070_RenOrgan_Full_Room_F#6_rr1.wav
+¦   ¦   ¦   071_RenOrgan_Full_Room_G6_rr1.wav
+¦   ¦   ¦   072_RenOrgan_Full_Room_G#6_rr1.wav
+¦   ¦   ¦   073_RenOrgan_Full_Room_A6_rr1.wav
+¦   ¦   ¦   074_RenOrgan_Full_Room_A#6_rr1.wav
+¦   ¦   ¦   075_RenOrgan_Full_Room_B6_rr1.wav
+¦   ¦   ¦   076_RenOrgan_Full_Room_C7_rr1.wav
+¦   ¦   ¦   077_RenOrgan_Full_Room_C#7_rr1.wav
+¦   ¦   ¦   078_RenOrgan_Full_Room_D7_rr1.wav
+¦   ¦   ¦   079_RenOrgan_Full_Room_D#7_rr1.wav
+¦   ¦   ¦   080_RenOrgan_Full_Room_E7_rr1.wav
+¦   ¦   ¦   081_RenOrgan_Full_Room_F7_rr1.wav
+¦   ¦   ¦   082_RenOrgan_Full_Room_F#7_rr1.wav
+¦   ¦   ¦   083_RenOrgan_Full_Room_G7_rr1.wav
+¦   ¦   ¦   084_RenOrgan_Full_Room_G#7_rr1.wav
+¦   ¦   ¦   085_RenOrgan_Full_Room_A7_rr1.wav
+¦   ¦   ¦   config
+¦   ¦   ¦   
+¦   ¦   +---doc
+¦   ¦           full_mapping.csv
+¦   ¦           partial_mapping.csv
+¦   ¦           run_generation.bat
+¦   ¦           
+¦   +---bank_8
+¦   ¦   ¦   001_343_A0.wav
+¦   ¦   ¦   002_343_A#0.wav
+¦   ¦   ¦   003_343_B0.wav
+¦   ¦   ¦   004_343_C1.wav
+¦   ¦   ¦   005_343_C#1.wav
+¦   ¦   ¦   006_343_D1.wav
+¦   ¦   ¦   007_343_D#1.wav
+¦   ¦   ¦   008_343_E1.wav
+¦   ¦   ¦   009_343_F1.wav
+¦   ¦   ¦   010_343_F#1.wav
+¦   ¦   ¦   011_343_G1.wav
+¦   ¦   ¦   012_343_G#1.wav
+¦   ¦   ¦   013_343_A1.wav
+¦   ¦   ¦   014_343_A#1.wav
+¦   ¦   ¦   015_343_B1.wav
+¦   ¦   ¦   016_343_C2.wav
+¦   ¦   ¦   017_343_C#2.wav
+¦   ¦   ¦   018_343_D2.wav
+¦   ¦   ¦   019_343_D#2.wav
+¦   ¦   ¦   020_343_E2.wav
+¦   ¦   ¦   021_343_F2.wav
+¦   ¦   ¦   022_343_F#2.wav
+¦   ¦   ¦   023_343_G2.wav
+¦   ¦   ¦   024_344_G#2.wav
+¦   ¦   ¦   025_345_A2.wav
+¦   ¦   ¦   026_346_A#2.wav
+¦   ¦   ¦   027_347_B2.wav
+¦   ¦   ¦   028_348_C3.wav
+¦   ¦   ¦   029_349_C#3.wav
+¦   ¦   ¦   030_350_D3.wav
+¦   ¦   ¦   031_351_D#3.wav
+¦   ¦   ¦   032_352_E3.wav
+¦   ¦   ¦   033_353_F3.wav
+¦   ¦   ¦   034_354_F#3.wav
+¦   ¦   ¦   035_355_G3.wav
+¦   ¦   ¦   036_356_G#3.wav
+¦   ¦   ¦   037_357_A3.wav
+¦   ¦   ¦   038_358_A#3.wav
+¦   ¦   ¦   039_359_B3.wav
+¦   ¦   ¦   040_360_C4.wav
+¦   ¦   ¦   041_361_C#4.wav
+¦   ¦   ¦   042_362_D4.wav
+¦   ¦   ¦   043_363_D#4.wav
+¦   ¦   ¦   044_364_E4.wav
+¦   ¦   ¦   045_365_F4.wav
+¦   ¦   ¦   046_366_F#4.wav
+¦   ¦   ¦   047_367_G4.wav
+¦   ¦   ¦   048_368_G#4.wav
+¦   ¦   ¦   049_369_A4.wav
+¦   ¦   ¦   050_370_A#4.wav
+¦   ¦   ¦   051_371_B4.wav
+¦   ¦   ¦   052_372_C5.wav
+¦   ¦   ¦   053_373_C#5.wav
+¦   ¦   ¦   054_374_D5.wav
+¦   ¦   ¦   055_375_D#5.wav
+¦   ¦   ¦   056_376_E5.wav
+¦   ¦   ¦   057_377_F5.wav
+¦   ¦   ¦   058_377_F#5.wav
+¦   ¦   ¦   059_377_G5.wav
+¦   ¦   ¦   060_377_G#5.wav
+¦   ¦   ¦   061_377_A5.wav
+¦   ¦   ¦   062_377_A#5.wav
+¦   ¦   ¦   063_377_B5.wav
+¦   ¦   ¦   064_377_C6.wav
+¦   ¦   ¦   065_377_C#6.wav
+¦   ¦   ¦   066_377_D6.wav
+¦   ¦   ¦   067_377_D#6.wav
+¦   ¦   ¦   068_377_E6.wav
+¦   ¦   ¦   069_377_F6.wav
+¦   ¦   ¦   070_377_F#6.wav
+¦   ¦   ¦   071_377_G6.wav
+¦   ¦   ¦   072_377_G#6.wav
+¦   ¦   ¦   073_377_A6.wav
+¦   ¦   ¦   074_377_A#6.wav
+¦   ¦   ¦   075_377_B6.wav
+¦   ¦   ¦   076_377_C7.wav
+¦   ¦   ¦   077_377_C#7.wav
+¦   ¦   ¦   078_377_D7.wav
+¦   ¦   ¦   079_377_D#7.wav
+¦   ¦   ¦   080_377_E7.wav
+¦   ¦   ¦   081_377_F7.wav
+¦   ¦   ¦   082_377_F#7.wav
+¦   ¦   ¦   083_377_G7.wav
+¦   ¦   ¦   084_377_G#7.wav
+¦   ¦   ¦   085_377_A7.wav
+¦   ¦   ¦   config
+¦   ¦   ¦   
+¦   ¦   +---doc
+¦   ¦           full_mapping.csv
+¦   ¦           partial_mapping.csv
+¦   ¦           run_generation.bat
+¦   ¦           
+¦   +---bank_9
+¦       ¦   001_Xylo_Hard_A0_ff_01_far.wav
+¦       ¦   002_Xylo_Hard_A#0_ff_01_far.wav
+¦       ¦   003_Xylo_Hard_B0_ff_01_far.wav
+¦       ¦   004_Xylo_Hard_C1_ff_01_far.wav
+¦       ¦   005_Xylo_Hard_C#1_ff_01_far.wav
+¦       ¦   006_Xylo_Hard_D1_ff_01_far.wav
+¦       ¦   007_Xylo_Hard_D#1_ff_01_far.wav
+¦       ¦   008_Xylo_Hard_E1_ff_01_far.wav
+¦       ¦   009_Xylo_Hard_F1_ff_01_far.wav
+¦       ¦   010_Xylo_Hard_F#1_ff_01_far.wav
+¦       ¦   011_Xylo_Hard_G1_ff_01_far.wav
+¦       ¦   012_Xylo_Hard_G#1_ff_01_far.wav
+¦       ¦   013_Xylo_Hard_A1_ff_01_far.wav
+¦       ¦   014_Xylo_Hard_A#1_ff_01_far.wav
+¦       ¦   015_Xylo_Hard_B1_ff_01_far.wav
+¦       ¦   016_Xylo_Hard_C2_ff_01_far.wav
+¦       ¦   017_Xylo_Hard_C#2_ff_01_far.wav
+¦       ¦   018_Xylo_Hard_D2_ff_01_far.wav
+¦       ¦   019_Xylo_Hard_D#2_ff_01_far.wav
+¦       ¦   020_Xylo_Hard_E2_ff_01_far.wav
+¦       ¦   021_Xylo_Hard_F2_ff_01_far.wav
+¦       ¦   022_Xylo_Hard_F#2_ff_01_far.wav
+¦       ¦   023_Xylo_Hard_G2_ff_01_far.wav
+¦       ¦   024_Xylo_Hard_G#2_ff_01_far.wav
+¦       ¦   025_Xylo_Hard_A2_ff_01_far.wav
+¦       ¦   026_Xylo_Hard_A#2_ff_01_far.wav
+¦       ¦   027_Xylo_Hard_B2_ff_01_far.wav
+¦       ¦   028_Xylo_Hard_C3_ff_01_far.wav
+¦       ¦   029_Xylo_Hard_C#3_ff_01_far.wav
+¦       ¦   030_Xylo_Hard_D3_ff_01_far.wav
+¦       ¦   031_Xylo_Hard_D#3_ff_01_far.wav
+¦       ¦   032_Xylo_Hard_E3_ff_01_far.wav
+¦       ¦   033_Xylo_Hard_F3_ff_01_far.wav
+¦       ¦   034_Xylo_Hard_F#3_ff_01_far.wav
+¦       ¦   035_Xylo_Hard_G3_ff_01_far.wav
+¦       ¦   036_Xylo_Hard_G#3_ff_01_far.wav
+¦       ¦   037_Xylo_Hard_A3_ff_01_far.wav
+¦       ¦   038_Xylo_Hard_A#3_ff_01_far.wav
+¦       ¦   039_Xylo_Hard_B3_ff_01_far.wav
+¦       ¦   040_Xylo_Hard_C4_ff_01_far.wav
+¦       ¦   041_Xylo_Hard_C#4_ff_01_far.wav
+¦       ¦   042_Xylo_Hard_D4_ff_01_far.wav
+¦       ¦   043_Xylo_Hard_D#4_ff_01_far.wav
+¦       ¦   044_Xylo_Hard_E4_ff_01_far.wav
+¦       ¦   045_Xylo_Hard_F4_ff_01_far.wav
+¦       ¦   046_Xylo_Hard_F#4_ff_01_far.wav
+¦       ¦   047_Xylo_Hard_G4_ff_01_far.wav
+¦       ¦   048_Xylo_Hard_G#4_ff_01_far.wav
+¦       ¦   049_Xylo_Hard_A4_ff_01_far.wav
+¦       ¦   050_Xylo_Hard_A#4_ff_01_far.wav
+¦       ¦   051_Xylo_Hard_B4_ff_01_far.wav
+¦       ¦   052_Xylo_Hard_C5_ff_01_far.wav
+¦       ¦   053_Xylo_Hard_C#5_ff_01_far.wav
+¦       ¦   054_Xylo_Hard_D5_ff_01_far.wav
+¦       ¦   055_Xylo_Hard_D#5_ff_01_far.wav
+¦       ¦   056_Xylo_Hard_E5_ff_01_far.wav
+¦       ¦   057_Xylo_Hard_F5_ff_01_far.wav
+¦       ¦   058_Xylo_Hard_F#5_ff_01_far.wav
+¦       ¦   059_Xylo_Hard_G5_ff_01_far.wav
+¦       ¦   060_Xylo_Hard_G#5_ff_01_far.wav
+¦       ¦   061_Xylo_Hard_A5_ff_01_far.wav
+¦       ¦   062_Xylo_Hard_A#5_ff_01_far.wav
+¦       ¦   063_Xylo_Hard_B5_ff_01_far.wav
+¦       ¦   064_Xylo_Hard_C6_ff_01_far.wav
+¦       ¦   065_Xylo_Hard_C#6_ff_01_far.wav
+¦       ¦   066_Xylo_Hard_D6_ff_01_far.wav
+¦       ¦   067_Xylo_Hard_D#6_ff_01_far.wav
+¦       ¦   068_Xylo_Hard_E6_ff_01_far.wav
+¦       ¦   069_Xylo_Hard_F6_ff_01_far.wav
+¦       ¦   070_Xylo_Hard_F#6_ff_01_far.wav
+¦       ¦   071_Xylo_Hard_G6_ff_01_far.wav
+¦       ¦   072_Xylo_Hard_G#6_ff_01_far.wav
+¦       ¦   073_Xylo_Hard_A6_ff_01_far.wav
+¦       ¦   074_Xylo_Hard_A#6_ff_01_far.wav
+¦       ¦   075_Xylo_Hard_B6_ff_01_far.wav
+¦       ¦   076_Xylo_Hard_C7_ff_01_far.wav
+¦       ¦   077_Xylo_Hard_C#7_ff_01_far.wav
+¦       ¦   078_Xylo_Hard_D7_ff_01_far.wav
+¦       ¦   079_Xylo_Hard_D#7_ff_01_far.wav
+¦       ¦   080_Xylo_Hard_E7_ff_01_far.wav
+¦       ¦   081_Xylo_Hard_F7_ff_01_far.wav
+¦       ¦   082_Xylo_Hard_F#7_ff_01_far.wav
+¦       ¦   083_Xylo_Hard_G7_ff_01_far.wav
+¦       ¦   084_Xylo_Hard_G#7_ff_01_far.wav
+¦       ¦   085_Xylo_Hard_A7_ff_01_far.wav
+¦       ¦   config
+¦       ¦   
+¦       +---doc
+¦               full_mapping.csv
+¦               partial_mapping.csv
+¦               run_generation.bat
+¦               
++---midi
+        00_cascades_a_rag_(1904)_(nc)smythe.mid
+        01_canond.mid
+        readme.txt
+        

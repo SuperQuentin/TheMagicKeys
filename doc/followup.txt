@@ -1,7 +1,5 @@
 **** TODO ****
-- Add new sounds banks: Mellotron....
-- Add mode with generated sounds.
-- Add mode demo that reads the entire midi file.
 - Study volume computation. Nicolas thinks the linear rule is not the best.
-- Grand piano: New mode with velociy 8 instead of 16.
+- Grand piano: New mode with velocity 8 instead of 16.
 - Make release time depending on the note.
+

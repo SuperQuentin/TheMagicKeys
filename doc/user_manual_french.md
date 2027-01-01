@@ -1,6 +1,6 @@
 
 # Démarrage standard
-L'interrupteur de mode doit être sur la position "STD".
+L'interrupteur "MODE" doit être sur la position "STD".
 
 Allumer l'amplificateur et le piano.
 
@@ -9,18 +9,18 @@ Attendez le signal "Piano prêt".
 Vous pouvez maintenant jouer.
 
 # Changement de programme
-Mettez l'interrupteur de mode sur la position "PROG".
+Mettre l'interrupteur "MODE" sur la position "PROG".
 
-Pressez et relacher la touche correspondant au numéro du programme que vous voulez selectionner.  
+Presser la touche correspondant au numéro du programme que vous voulez selectionner.  
 La touche la plus à gauche est la touche no 1.
 
 Attendez le signal "Piano prêt".
 
-Mettez l'interrupteur de mode sur la position "STD".
+Mettez l'interrupteur "MODE" sur la position "STD".
 
 # Programmes disponibles
 
-Il y a 30 programmes disponibles.
+Il y a 50 programmes disponibles.
 
 | No | Description |
 |---:|-------------|
@@ -41,7 +41,7 @@ Il y a 30 programmes disponibles.
 | 21 | Piano 1 + demo 1 longue|  
 | 22 | Piano 2 + demo 1 longue|  
 | ... | ... |  
-| 30 | Xylophone + demo 2 longue|  
+| 30 | Xylophone + demo 1 longue|  
 | 31 | Piano 1 + demo 2 courte|  
 | 32 | Piano 2 + demo 2 courte|  
 | ... | ... |  
@@ -51,8 +51,9 @@ Il y a 30 programmes disponibles.
 | ... | ... |  
 | 50 | Xylophone + demo 2 longue|  
 
-Pour les programmes 11 à 20, un petit extrait de rag time est joué à chaque démarrage du piano.  
-Pour les programmes 21 à 30, un long extrait de rag time est joué à chaque démarrage du piano.  
-Pour les programmes 31 à 40, un petit extrait de classique (Pachelbel) est joué à chaque démarrage du piano.  
-Pour les programmes 41 à 50, un long extrait de classique (Pachelbel) est joué à chaque démarrage du piano.  
+Pour les programmes:
+- 11 à 20, un petit extrait de "rag time" est joué à chaque démarrage du piano.  
+- 21 à 30, un long extrait de "rag time" est joué à chaque démarrage du piano.  
+- 31 à 40, un petit extrait de musique classique (Pachelbel) est joué à chaque démarrage du piano.  
+- 41 à 50, un long extrait de musique classique (Pachelbel) est joué à chaque démarrage du piano.  
 Dans les 4 cas, les mêmes sons que les programmes 1 à 10 sont utilisés.
