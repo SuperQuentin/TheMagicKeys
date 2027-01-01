@@ -64,6 +64,10 @@ void loop()
     {
       test20();
     }
+    else if (test_nb == 21)
+    {
+      test21();
+    }
     else if (test_nb == 30)
     {
       test30();
@@ -291,26 +295,57 @@ void test10()
 
 void test20()
 {
-  const unsigned char nb_programs = 20;  
+  const unsigned char nb_programs = 50;
   unsigned char daisy_key_idx;
   unsigned char arduino_key_idx;
   
-  for (daisy_key_idx=0; daisy_key_idx<nb_programs; daisy_key_idx++)
+  for (daisy_key_idx = 0; daisy_key_idx < nb_programs; daisy_key_idx++)
   {
     arduino_key_idx = daisy_to_arduino_key_index(daisy_key_idx);
     
-    // Program selection
-    send_key_down_msg(arduino_key_idx, MIN_ATTACK_TIME);
-    delay(1);
-    send_key_up_msg(arduino_key_idx);
-
-    // Wait during program loading
-    delay(8000);
-
-    // Wait more time to hear the demo 
-    if (daisy_key_idx >= (nb_programs / 2))
+    if (   ((daisy_key_idx >= 0) && (daisy_key_idx <= 19))
+        || ((daisy_key_idx >= 30) && (daisy_key_idx <= 39)) )
     {
-      delay(5000);
+      // Program selection
+      send_key_down_msg(arduino_key_idx, MIN_ATTACK_TIME);
+      delay(1);
+      send_key_up_msg(arduino_key_idx);
+
+      // Wait during program loading
+      delay(8000);
+
+      // Wait more time to hear the demo 
+      if ( (daisy_key_idx >= 10) && (daisy_key_idx <= 19) )
+      {
+        delay(5000);
+      } 
+      else if ( (daisy_key_idx >= 30) && (daisy_key_idx <= 39) ) 
+      {
+        delay(9000);
+      }    
+    }
+  }
+}
+
+void test21()
+{
+  const unsigned char nb_programs = 50;
+  unsigned char daisy_key_idx;
+  unsigned char arduino_key_idx;
+  
+  for (daisy_key_idx=25; daisy_key_idx<nb_programs; daisy_key_idx+=20)
+  {
+    arduino_key_idx = daisy_to_arduino_key_index(daisy_key_idx);
+    
+    if ( (daisy_key_idx == 25) || (daisy_key_idx == 45) )
+    {
+      // Program selection
+      send_key_down_msg(arduino_key_idx, MIN_ATTACK_TIME);
+      delay(1);
+      send_key_up_msg(arduino_key_idx);
+
+      Serial.println("Type any key when the piece of music is terminated:");
+      String read_str = ReadSerialString();
     }
   }
 }

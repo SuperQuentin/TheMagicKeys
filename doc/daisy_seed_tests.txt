@@ -99,16 +99,29 @@ Repeat sequence 10 times:
 - Loop 10: Step 1,2,3,4..19,20,21,22,23
 
 * UC20 *
-Goal: Load all the 12 programs one by one.
+Goal: Load program 1..19 and 30..39 one by one (no demo + short demo).
 Procedure:
 - Close jumper J7
 - Power up the board
 - Connect Arduino serial line
 - Launch test20 on the Arduino.
 - For all programs, you must hear: "Programme en cours de chargement"..."Piano prêt".
-- For program 5..11, you must additionally hear some notes played (midi file).
+- For program 10..19 and 30..39, you must additionally hear some notes played (midi file).
 - Power cycle the board
-- At startup you must hear "Programme en cours de chargement", some notes of program 11 and "Piano prêt".
+- At startup you must hear "Programme en cours de chargement", some notes of program 39 and "Piano prêt".
+
+* UC21 *
+Goal: Load program 25 and 45 (long demo).
+Procedure:
+- Close jumper J7
+- Power up the board
+- Connect Arduino serial line
+- Launch test21 on the Arduino.
+- For all programs, you must hear: "Programme en cours de chargement"..."Piano prêt".
+- You must additionally hear a piece of music played (midi file).
+- When the piece of music is finished press <CR>.
+- Power cycle the board
+- At startup you must hear "Programme en cours de chargement", the piece of music of program 45 and "Piano prêt".
 
 * UC30 *
 Goal: Play one note.
