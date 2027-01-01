@@ -85,6 +85,7 @@ void write_current_program(uint8_t prog_idx);
 void play_special_sound(uint8_t sound_idx);
 void read_sound_bank_config(uint8_t sound_bank_idx);
 void compute_bank_idx_and_starting_mode(uint8_t prog_idx, uint8_t *p_sound_bank_idx, e_starting_mode* p_starting_mode);
+void load_sounds_and_play_demo(uint8_t prog_idx);
 
 /*************************************************************************************************
 * Functions implementation
@@ -495,8 +496,6 @@ void manage_msg_received_in_normal_mode(uint16_t key_index, e_msg_type msg_type,
 void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_type)
 {
     uint8_t prog_index;
-    uint8_t sound_bank_idx;
-    e_starting_mode starting_mode;
 
     if (msg_type == KEY_DOWN_MSG) 
     {
@@ -512,48 +511,8 @@ void manage_msg_received_in_programming_mode(uint16_t key_index, e_msg_type msg_
         g_hw.PrintLine("Writing program index on SD card...");
         write_current_program(prog_index);
 
-        // Compute sound bank and starting mode
-        compute_bank_idx_and_starting_mode(prog_index, &sound_bank_idx, &starting_mode);
-
-        // Read sound bank configuration
-        g_hw.PrintLine("Read sound bank configuration...");
-        read_sound_bank_config(sound_bank_idx);
-
-        // Build a sorted list of wav file name (one per note).
-        g_hw.PrintLine("Building the list of wav files...");
-        toggle_right_led();
-        build_notes_wav_notes_file_name_list(sound_bank_idx);
-
-        // Read notes wav files and load them in RAM.
-        g_hw.PrintLine("Loading notes wav files in RAM...");
-        toggle_right_led();
-        load_notes_wav_files_in_ram(sound_bank_idx);
-
-        // Play different midi files
-        if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO_1)
-        {
-            g_hw.PrintLine("Play some notes from midi file 1...");
-            play_one_midi_file(0, 0, 0, 0, 56);
-        }
-        else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO_1)
-        {
-            g_hw.PrintLine("Play midi file 1...");
-            play_one_midi_file(0, 0, 0, 0, PLAY_ALL_NOTES);
-        } 
-        else if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO_2)
-        {
-            g_hw.PrintLine("Play some notes from midi file 2...");
-            play_one_midi_file(1, 0, 0, 230, 330);
-        }
-        else if (starting_mode == STARTING_MODE_WITH_LONG_DEMO_2)
-        {
-            g_hw.PrintLine("Play midi file 2...");
-            play_one_midi_file(1, 0, 0, 1, PLAY_ALL_NOTES);
-        }
-
-        // Play sound "Piano ready"
-        g_hw.PrintLine("Play the sound piano ready...");
-        play_special_sound(SOUND_READY_IDX);
+        // Load sounds and play demo if needed
+        load_sounds_and_play_demo(prog_index);
 
         // Re-initialize the UART to avoid a problem of uart reception error after programming mode.
         s_initialize_uart = true;
@@ -757,52 +716,17 @@ void display_all_sounds_data(void)
     }
 }
 
-/* Main program */
-int main(void)
+void load_sounds_and_play_demo(uint8_t prog_idx)
 {
-    static UartHandler uart;
-    uint8_t cur_prog_idx;
     uint8_t sound_bank_idx;
     e_starting_mode starting_mode;
 
-    // Initialise global variables
-    initialize_global_variables();
-
-    // Initialise hardware
-    g_hw.Init();
-    toggle_right_led();
-
-    // Initialise serial log.
-    // Set parameter to true to wait for the serial line connection.
-    g_hw.StartLog(WAIT_UART_HOST_CONNECTION_TO_START == 1);
-    toggle_right_led();
-
-    // Initialise and mount the SD card
-    g_hw.PrintLine("Mounting SD card...");
-    toggle_right_led();
-    mount_sd_card();
-
-    // Read the number of sound banks
-    g_hw.PrintLine("Read number of sound banks...");
-    s_number_of_sound_banks = read_number_of_sound_banks();
-    g_hw.PrintLine("s_number_of_sound_banks=%d", s_number_of_sound_banks);
-
-    // Read current prog
-    g_hw.PrintLine("Read current prog...");
-    cur_prog_idx = read_current_program();
-    g_hw.PrintLine("cur_prog_idx=%d", cur_prog_idx);
-
     // Compute sound bank and starting mode
-    compute_bank_idx_and_starting_mode(cur_prog_idx, &sound_bank_idx, &starting_mode);
+    compute_bank_idx_and_starting_mode(prog_idx, &sound_bank_idx, &starting_mode);
 
     // Read sound bank configuration
     g_hw.PrintLine("Read sound bank configuration...");
     read_sound_bank_config(sound_bank_idx);
-
-    // Read special wav files and load them in RAM.
-    g_hw.PrintLine("Loading special wav files in RAM...");
-    toggle_right_led();
-    load_special_sounds_wav_files_in_ram();
 
     // Build a sorted list of wav file name (one per note).
     g_hw.PrintLine("Building the list of wav files...");
@@ -813,13 +737,6 @@ int main(void)
     g_hw.PrintLine("Loading notes wav files in RAM...");
     toggle_right_led();
     load_notes_wav_files_in_ram(sound_bank_idx);
-
-	// Prepare and start the audio call back
-    g_hw.PrintLine("Preparing and starting audio call back...");
-    toggle_right_led();
-    g_hw.SetAudioBlockSize(4); // number of samples handled per callback
-	g_hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
-	g_hw.StartAudio(AudioCallback);
 
     // Play different midi files
     if (starting_mode == STARTING_MODE_WITH_SHORT_DEMO_1)
@@ -847,6 +764,55 @@ int main(void)
     g_hw.PrintLine("Play the sound piano ready...");
     toggle_right_led();
     play_special_sound(SOUND_READY_IDX);
+}
+
+/* Main program */
+int main(void)
+{
+    static UartHandler uart;
+    uint8_t cur_prog_idx;
+
+    // Initialise global variables
+    initialize_global_variables();
+
+    // Initialise hardware
+    g_hw.Init();
+    toggle_right_led();
+
+    // Initialise serial log.
+    // Set parameter to true to wait for the serial line connection.
+    g_hw.StartLog(WAIT_UART_HOST_CONNECTION_TO_START == 1);
+    toggle_right_led();
+
+	// Prepare and start the audio call back
+    g_hw.PrintLine("Preparing and starting audio call back...");
+    toggle_right_led();
+    g_hw.SetAudioBlockSize(4); // number of samples handled per callback
+	g_hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
+	g_hw.StartAudio(AudioCallback);
+
+    // Initialise and mount the SD card
+    g_hw.PrintLine("Mounting SD card...");
+    toggle_right_led();
+    mount_sd_card();
+
+    // Read the number of sound banks
+    g_hw.PrintLine("Read number of sound banks...");
+    s_number_of_sound_banks = read_number_of_sound_banks();
+    g_hw.PrintLine("s_number_of_sound_banks=%d", s_number_of_sound_banks);
+
+    // Read special wav files and load them in RAM.
+    g_hw.PrintLine("Loading special wav files in RAM...");
+    toggle_right_led();
+    load_special_sounds_wav_files_in_ram();
+
+    // Read current prog
+    g_hw.PrintLine("Read current prog...");
+    cur_prog_idx = read_current_program();
+    g_hw.PrintLine("cur_prog_idx=%d", cur_prog_idx);
+
+    // Load sounds and play demo if needed
+    load_sounds_and_play_demo(cur_prog_idx);
 
     // Play notes received from arduino.
     while(true)
